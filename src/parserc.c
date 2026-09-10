@@ -349,7 +349,7 @@ execute_child(char *command)
     }
 #elif defined(HAVE_TEMPNAM)  /* for win etc. */
     cs_temp_file = tempnam(NULL,"ffe");
-    if(tmpfile == NULL) panic("Temporary file cannot be created",strerror(errno),NULL);
+    if(cs_temp_file == NULL) panic("Temporary file cannot be created",strerror(errno),NULL);
     if((size_t) (strlen(command) + 4 + strlen(cs_temp_file)) > command_len)
     {
         command_len = (size_t) (strlen(command) + 4 + strlen(cs_temp_file));
