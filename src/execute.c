@@ -278,7 +278,7 @@ open_input_stream(char *file,char type)
 void
 open_input_file(int stype)
 {
-    read_buffer_start = xmalloc(READ_LINE_LEN);
+    read_buffer_start = xmalloc(READ_LINE_LEN + 1);
     read_buffer = read_buffer_start;
     read_buffer_high_water = read_buffer_start + READ_LINE_LEN_HIGH;
 
@@ -304,7 +304,7 @@ complete_line_in_bin_buffer(int *ccount)
 {
     int c;
 
-    if(read_buffer[*ccount-1] != '\n') // check if have newline as last char
+    if(*ccount > 0 && read_buffer[*ccount-1] != '\n') // check if have newline as last char
     {
         do
         {
