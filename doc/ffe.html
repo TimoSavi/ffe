@@ -15,7 +15,7 @@ notice identical to this one.
 
 Permission is granted to copy and distribute translations of this manual
 into another language, under the above conditions for modified versions. -->
-<!-- Created by GNU Texinfo 6.5, http://www.gnu.org/software/texinfo/ -->
+<!-- Created by GNU Texinfo 6.7, http://www.gnu.org/software/texinfo/ -->
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>ffe - flat file extractor</title>
@@ -32,23 +32,14 @@ into another language, under the above conditions for modified versions. -->
 <!--
 a.summary-letter {text-decoration: none}
 blockquote.indentedblock {margin-right: 0em}
-blockquote.smallindentedblock {margin-right: 0em; font-size: smaller}
-blockquote.smallquotation {font-size: smaller}
 div.display {margin-left: 3.2em}
 div.example {margin-left: 3.2em}
 div.lisp {margin-left: 3.2em}
-div.smalldisplay {margin-left: 3.2em}
-div.smallexample {margin-left: 3.2em}
-div.smalllisp {margin-left: 3.2em}
 kbd {font-style: oblique}
 pre.display {font-family: inherit}
 pre.format {font-family: inherit}
 pre.menu-comment {font-family: serif}
 pre.menu-preformatted {font-family: serif}
-pre.smalldisplay {font-family: inherit; font-size: smaller}
-pre.smallexample {font-size: smaller}
-pre.smallformat {font-family: inherit; font-size: smaller}
-pre.smalllisp {font-size: smaller}
 span.nolinebreak {white-space: nowrap}
 span.roman {font-family: initial; font-weight: normal}
 span.sansserif {font-family: sans-serif; font-weight: normal}
@@ -146,9 +137,7 @@ div.node hr {
 
 
 
-<a name="Top"></a>
-<a name="ffe"></a>
-<h1 class="top">ffe</h1>
+<span id="Top"></span><span id="ffe"></span><h1 class="top">ffe</h1>
 
 <p>This file documents version 0.4.0a of <code>ffe</code>, a flat file extractor. 
 </p>
@@ -170,30 +159,25 @@ into another language, under the above conditions for modified versions.
 
 
 
-
 <hr>
-<a name="Overview"></a>
-<a name="Preliminary-information"></a>
-<h2 class="chapter">1 Preliminary information</h2>
-<a name="index-greetings"></a>
-<a name="index-overview"></a>
+<span id="Overview"></span><span id="Preliminary-information"></span><h2 class="chapter">1 Preliminary information</h2>
+<span id="index-greetings"></span>
+<span id="index-overview"></span>
 
-<p>The <code>ffe</code> is a program to extract fields from text and binary flat files and to print them in different
+<p><code>ffe</code> is a program to extract fields from text and binary flat files and to print them in different
 formats. The input file structure and printing definitions are specified in a configuration file, which
 is always required. Default configuration file is <samp>~/.fferc</samp> (<samp>ffe.rc</samp> in windows).
 </p>
 <p><code>ffe</code> is a command line tool developed for GNU/Linux and UNIX systems. <code>ffe</code> can read from
 standard input and write to standard output, so it can be used as a part of a pipeline.
 </p>
-<p>There is also binary distribution for windows.
+<p>There is also a binary distribution for Windows.
 </p>
 <hr>
-<a name="Samples"></a>
-<a name="Samples-using-ffe"></a>
-<h2 class="chapter">2 Samples using <code>ffe</code></h2>
-<a name="index-sample"></a>
+<span id="Samples"></span><span id="Samples-using-ffe"></span><h2 class="chapter">2 Samples using <code>ffe</code></h2>
+<span id="index-sample"></span>
 
-<p>One example of using <code>ffe</code> for printing personnel information in XML format from fixed length flat file:
+<p>One example of using <code>ffe</code> for printing personnel information in XML format from a fixed-length flat file:
 </p>
 <div class="example">
 <pre class="example">$ cat personnel
@@ -254,11 +238,9 @@ $
 </pre></div>
 
 <hr>
-<a name="Invoking-ffe"></a>
-<a name="How-to-run-ffe"></a>
-<h2 class="chapter">3 How to run <code>ffe</code></h2>
-<a name="index-running-ffe"></a>
-<a name="index-using"></a>
+<span id="Invoking-ffe"></span><span id="How-to-run-ffe"></span><h2 class="chapter">3 How to run <code>ffe</code></h2>
+<span id="index-running-ffe"></span>
+<span id="index-using"></span>
 
 <p><code>ffe</code> is a command line tool. Normally <code>ffe</code> can be invoked as:
 </p>
@@ -271,10 +253,8 @@ structure.
 </p>
 
 <hr>
-<a name="Invocation"></a>
-<a name="Program-invocation"></a>
-<h3 class="section">3.1 Program invocation</h3>
-<a name="index-options"></a>
+<span id="Invocation"></span><span id="Program-invocation"></span><h3 class="section">3.1 Program invocation</h3>
+<span id="index-options"></span>
 
 <p>The format for running the <code>ffe</code> program is:
 </p>
@@ -336,13 +316,13 @@ Note that if the same field and operator appear several time in expressions they
 <dt><code>-l</code></dt>
 <dt><code>--loose</code></dt>
 <dd><p>Normally <code>ffe</code> stops when it encounters an input line or binary block which doesn&rsquo;t match any of
-the records in selected structure. Defining this option causes <code>ffe</code> continue despite the error.
+the records in selected structure. Defining this option causes <code>ffe</code> to continue despite the error.
 Note that invalid lines are reported only for text input. In case of binary input next valid block is silently searched.
 </p>
 </dd>
 <dt><code>-r</code></dt>
 <dt><code>--replace=<var>field</var>=<var>value</var></code></dt>
-<dd><p>Replace <var>field</var>s contents with <var>value</var> in output. <var>value</var> can contain same directives as output option <code>data</code>.
+<dd><p>Replace <var>field</var>&rsquo;s contents with <var>value</var> in output. <var>value</var> can contain same directives as output option <code>data</code>.
 </p>
 </dd>
 <dt><code>-d</code></dt>
@@ -352,7 +332,7 @@ Note that invalid lines are reported only for text input. In case of binary inpu
 </dd>
 <dt><code>-I</code></dt>
 <dt><code>--info</code></dt>
-<dd><p>Show structure information in the configuration file and exit successfully. For every structure following information in shown:
+<dd><p>Show structure information in the configuration file and exit successfully. For every structure the following information is shown:
 <br>
 Structures: Name, type and maximum record length. 
 <br>
@@ -375,8 +355,7 @@ successfully.
 
 <p>All remaining options are names of input files, if no input files are specified or <code>-</code> is given, then the standard input is read.
 </p>
-<a name="Expressions-_0028option-_002de_002c-_002d_002dexpression_0029"></a>
-<h4 class="subheading">Expressions (option <samp>-e</samp>, <samp>--expression</samp>)</h4>
+<span id="Expressions-_0028option-_002de_002c-_002d_002dexpression_0029"></span><h4 class="subheading">Expressions (option <samp>-e</samp>, <samp>--expression</samp>)</h4>
 <p>Expression can be used to select specific records comparing field values. 
 Expression has syntax <var>field</var><strong>x</strong><var>value</var>, where <strong>x</strong> is the comparison operator.
 Expression is used to compare field&rsquo;s contents to <var>value</var> and if comparison is successful
@@ -384,7 +363,7 @@ the record is printed. Several expressions can be given and at least one must ev
 order to print a record. If option <samp>-a</samp> is given all expressions must evaluate to true.
 </p>
 <p>If <var>value</var> starts with string <code>file:</code> then the rest of <var>value</var> is considered as a file name.
-Every line in file is used as <var>value</var> in comparison. Comparison evaluates true if one or more values matches, so this makes possible use several different values in comparison. <strong>Note</strong>: The file size is limited by available memory because the file contents is loaded to memory. 
+Every line in file is used as <var>value</var> in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. <strong>Note</strong>: The file size is limited by available memory because the file contents is loaded to memory. 
 </p>
 <p>When comparing binary fields the <var>value</var> must have the representation which can be shown using the <code>%d</code> output directive. Note that the printing option <var>hex-caps</var> takes effect in comparison.
 </p>
@@ -418,10 +397,8 @@ Every line in file is used as <var>value</var> in comparison. Comparison evaluat
 </dl>
 
 <hr>
-<a name="Configuration"></a>
-<a name="Configuration-1"></a>
-<h3 class="section">3.2 Configuration</h3>
-<a name="index-configuration"></a>
+<span id="Configuration"></span><span id="Configuration-1"></span><h3 class="section">3.2 Configuration</h3>
+<span id="index-configuration"></span>
 
 <p><code>ffe</code> uses configuration file in order to read the input file and print the output.
 </p>
@@ -435,8 +412,7 @@ A backslash can be escaped as <code>\\</code>.
 <p>Configuration has two main parts: the structure, which specifies the input file structure and 
 the output, which specifies how the input data is formatted for output.
 </p>
-<a name="Common-syntax"></a>
-<h4 class="subheading">Common syntax</h4>
+<span id="Common-syntax"></span><h4 class="subheading">Common syntax</h4>
 <p>Common syntax for configuration file is:
 </p>
 <div class="example">
@@ -481,8 +457,7 @@ lookup <var>name</var> {
 &hellip;
 </pre></div>
 
-<a name="Structure"></a>
-<h4 class="subheading">Structure</h4>
+<span id="Structure"></span><h4 class="subheading">Structure</h4>
 <p>Keyword <code>structure</code> is used to specify the input file content. An input file can contain several
 types of records (lines or binary blocks). E.g. file can have a header, data and trailer record types. Records
 must be distinguishable from each other, this can be achieved defining different &rsquo;keys&rsquo; 
@@ -519,14 +494,14 @@ Non escaped quotation marks are not preserved in output.
 <dt><code>header first|all|no</code></dt>
 <dd><p>Controls the occurrence of the header line. Default is no. If set as <em>first</em> or <em>all</em>, the first line
 of the first input file is considered as header line containing the names of  the  fields. <em>first</em>
-means  that  only  the  first  file  has  a header, <em>all</em> means means that all files have a header,
+means  that  only  the  first  file  has  a header, <em>all</em> means that all files have a header,
 although the names are still taken from the header of the first file. Header line is handled
-according the record definition, meaning that the name positions, separators etc. are the same as
+according to the record definition, meaning that the name positions, separators etc. are the same as
 for the fields. Binary files cannot have a header.
 </p>
 </dd>
 <dt><code>output <var>name</var>|no|raw</code></dt>
-<dd><p>All records belonging to this structure are printed according output format name.
+<dd><p>All records belonging to this structure are printed according to output format name.
 Default is to use output named as &lsquo;<samp>default</samp>&rsquo;. &lsquo;<samp>no</samp>&rsquo; prints nothing and &lsquo;<samp>raw</samp>&rsquo; prints only the original data.
 </p>
 </dd>
@@ -535,8 +510,7 @@ Default is to use output named as &lsquo;<samp>default</samp>&rsquo;. &lsquo;<sa
 </p></dd>
 </dl>
 
-<a name="Record"></a>
-<h4 class="subheading">Record</h4>
+<span id="Record"></span><h4 class="subheading">Record</h4>
 <p>A record specifies one type of input line or binary block in a file. Different records can be distinguished using 
 the <code>id</code> option or different line lengths or field counts. In multi-record binary structure every record must have at least one <code>id</code> because binary records do not have a special end of record marker as text lines have.
 </p>
@@ -556,12 +530,12 @@ the <code>id</code> option or different line lengths or field counts. In multi-r
 <dt><code>rid <var>position</var> <var>regexp</var></code></dt>
 <dd><p>Identifies a record in the input file. Records are identified by the <var>string</var> or by the regular expression <var>regexp</var> in input record position
 <var>position</var>. For fixed length and binary input the position is the byte position of input record and for
-separated input the <var>position</var> is the <var>position</var>&rsquo;th field of the input record. Positions starts always from one.
+separated input the <var>position</var> is the <var>position</var>&rsquo;th field of the input record. Positions always start from one.
 </p>
 <p>A record definition can contain several id&rsquo;s, then all id&rsquo;s must match the input line 
 (<code>id</code>&rsquo;s are <em>and-ed</em>).
 </p>
-<p>Non printable characters can be escaped as &lsquo;<samp>\xnn</samp>&rsquo;, where &lsquo;<samp>nn</samp>&rsquo; is characters hexadecimal value.
+<p>Non printable characters can be escaped as &lsquo;<samp>\xnn</samp>&rsquo;, where &lsquo;<samp>nn</samp>&rsquo; is the character&rsquo;s hexadecimal value.
 </p>
 </dd>
 <dt><code>field <var>name</var>|FILLER|* [<var>length</var>]|* [<var>lookup</var>]|* [<var>output</var>]|* [<var>filter</var>]|* [<var>conversion</var>]</code></dt>
@@ -569,7 +543,7 @@ separated input the <var>position</var> is the <var>position</var>&rsquo;th fiel
 </p>
 <p>The last field of a fixed length input structure can have a <em>*</em> in place of <var>length</var>. That means that the last field
 has no exact length specified and it gets the remainder of the input line after all other fields. This allows a
-fixed record to have arbitrary long last field.
+fixed record to have an arbitrarily long last field.
 </p>
 <p>Length is also used for printing the fields in fixed length format (directive <code>%D</code> in output definitions).
 </p>
@@ -738,15 +712,14 @@ Use * instead of the element name if group name is needed.
 <dd><p><var>record_length</var> and <var>variable_length_field</var> are the names of two fields in the record and <var>adjust</var> is a signed integer.
 Record length is read from field <var>record_length</var>. <var>record_length</var> is assumed to be an integer type for binary structures or contain only decimal numbers in fixed length structure. 
 <var>record_length</var> is assumed to contain the total length of the record. 
-<var>variable_length_field</var> is the field having variable length. The length of <var>variable_length_field</var> is calculated by subtracting the total length of the all other fields from the length read from <var>record_length</var>.
+<var>variable_length_field</var> is the field having variable length. The length of <var>variable_length_field</var> is calculated by subtracting the total length of all other fields from the length read from <var>record_length</var>.
 <br>
-The length given by keyword <var>field</var> for <var>variable_length_field</var> is ignored. After calculating the length it is adjusted by <var>adjust</var>. <var>adjust</var> can be used in cases where the length read from <var>variable_length_field</var> does not contain the total length of the record.  variable-length can be used with binary or fixed lengths structures only.
+The length given by keyword <var>field</var> for <var>variable_length_field</var> is ignored. After calculating the length it is adjusted by <var>adjust</var>. <var>adjust</var> can be used in cases where the length read from <var>variable_length_field</var> does not contain the total length of the record.  variable-length can be used with binary or fixed-length structures only.
 </p></dd>
 </dl>
 
-<a name="Output"></a>
-<h4 class="subheading">Output</h4>
-<p>Keyword <code>output</code> specifies a output format for formatting the input data for output. Formatting
+<span id="Output"></span><h4 class="subheading">Output</h4>
+<p>Keyword <code>output</code> specifies an output format for formatting the input data for output. Formatting
 is controlled using options and printf style directives. An output definition is independent
 from structure, so one output format can be used with different input file formats.
 </p>
@@ -842,15 +815,15 @@ Can be  used  when only the names of non-empty fields should be printed.
 </p></dd>
 <dt><code>header <var>picture</var></code></dt>
 <dd><p>If given, then the header line describing the field names is printed before records.
-Every field name is printed according the <var>picture</var> using the same separator and field length as
+Every field name is printed according to the <var>picture</var> using the same separator and field length as
 given for the fields. Picture can contain only <code>%n</code> directive.
 </p></dd>
 <dt><code>data <var>picture</var></code></dt>
-<dd><p>Field contents is printed according <var>picture</var>.
+<dd><p>Field contents is printed according to <var>picture</var>.
 </p></dd>
 <dt><code>lookup <var>picture</var></code></dt>
 <dd><p>If current field is related to lookup table, then this <var>picture</var> is used instead of picture from <code>data</code>.
-This makes possible to use different picture when the field is related to a lookup table. Default is to use the picture from <code>data</code>.
+This makes it possible to use a different picture when the field is related to a lookup table. Default is to use the picture from <code>data</code>.
 </p></dd>
 <dt><code>separator <var>string</var></code></dt>
 <dd><p>All fields are terminated by <var>string</var>, except the last field of the record.
@@ -864,22 +837,22 @@ Default is not to print separator.
 </p></dd>
 <dt><code>justify left|right|<var>char</var></code></dt>
 <dd><p>The output from the <code>data</code> option is left or right justified. 
-<var>char</var> justifies output according the first occurrence of <var>char</var>
+<var>char</var> justifies output according to the first occurrence of <var>char</var>
 in the data picture. Default is left.
 </p></dd>
 <dt><code>indent <var>string</var></code></dt>
-<dd><p>Record contents is intended by <var>string</var>. 
-Field contents is intended by two times the string. Default is not to indent.
+<dd><p>Record contents is indented by <var>string</var>. 
+Field contents is indented by two times the string. Default is not to indent.
 If file contents is printed in hierarchical form (keyword <code>level</code> in record definition) then
-contents is indented according the level of a record.
+contents is indented according to the level of a record.
 </p></dd>
 <dt><code>field-list <var>name1</var>,<var>name2</var>,&hellip;</code></dt>
 <dd><p>Only fields and constants named as <var>name1</var>,<var>name2</var>,&hellip; are printed, same effect as has option <samp>-f</samp>. 
 Default is print all fields and no constants. Fields and constants are also printed in the same order as they are listed.
 </p></dd>
 <dt><code>no-data-print yes|no</code></dt>
-<dd><p>If <code>field-list</code> is given and and this is set as no and none of the fields in <code>field-list</code>
-does not belong to the current record, then the <code>record_header</code> and <code>record_trailer</code> are not printed.
+<dd><p>If <code>field-list</code> is given and this is set to no, and none of the fields in <code>field-list</code>
+belong to the current record, then the <code>record_header</code> and <code>record_trailer</code> are not printed.
 Default is yes.
 </p></dd>
 <dt><code>field-empty-print yes|no</code></dt>
@@ -888,7 +861,7 @@ If none of the fields of a record are printed, then the printing of <code>record
 Default is yes.
 </p></dd>
 <dt><code>empty-chars <var>string</var></code></dt>
-<dd><p><var>string</var> specifies a set of characters which consist an &quot;empty&quot; field. Default is
+<dd><p><var>string</var> specifies a set of characters which define an &quot;empty&quot; field. Default is
 &quot;&nbsp;\f\n\r\t\v&quot;<!-- /@w --> (space, form-feed, newline, carriage return, horizontal tab and vertical tab).
 </p></dd>
 <dt><code>output-file <var>file</var></code></dt>
@@ -906,10 +879,10 @@ If - is given the output is written to standard output.
 same level or if a higher level record is found.
 </p></dd>
 <dt><code>element_header <var>picture</var></code></dt>
-<dd><p>If a record has a level and a element name defined, <var>picture</var> is printed before the records contents.
+<dd><p>If a record has a level and an element name defined, <var>picture</var> is printed before the record&rsquo;s contents.
 </p></dd>
 <dt><code>element_trailer <var>picture</var></code></dt>
-<dd><p>If a record has a level and a element name defined, <var>picture</var> is printed after the records contents or after 
+<dd><p>If a record has a level and an element name defined, <var>picture</var> is printed after the record&rsquo;s contents or after 
 the following lower level records.
 </p></dd>
 <dt><code>hex-caps yes|no</code></dt>
@@ -917,8 +890,7 @@ the following lower level records.
 </p></dd>
 </dl>
 
-<a name="Lookup"></a>
-<h4 class="subheading">Lookup</h4>
+<span id="Lookup"></span><h4 class="subheading">Lookup</h4>
 <p>Keyword <code>lookup</code> specifies a lookup table which can be searched using field contents. Found values can
 be printed using output directives <code>%l</code> and <code>%L</code>.
 </p>
@@ -951,8 +923,7 @@ separated by a single character <var>separator</var>. Default separator is semic
 </p></dd>
 </dl>
 
-<a name="Constants"></a>
-<h4 class="subheading">Constants</h4>
+<span id="Constants"></span><h4 class="subheading">Constants</h4>
 <p>Keyword <code>const</code> specifies one name/value pair which can be used as an additional output field.
 Constants can be used only in field lists (option <samp>-f,--field-list</samp>, or output option <code>field-list</code>).
 </p>
@@ -973,8 +944,7 @@ the input field contents.
 
 <p>When <var>name</var> appears in field list it is treated as one of the input fields having contents <var>value</var>.
 </p>
-<a name="Filter"></a>
-<h4 class="subheading">Filter</h4>
+<span id="Filter"></span><h4 class="subheading">Filter</h4>
 <p>Keyword <code>filter</code> defines a command that can be used to format field raw contents. Command must read the standard input
 and write to standard output and it must not block. Field raw contents is filtered through the command and the output is printed as
 field contents.
@@ -985,12 +955,11 @@ field contents.
 <pre class="example">filter <var>name</var> <var>command</var>
 </pre></div>
 
-<p><var>name</var> is referred in field definition. <var>command</var> is the shell command to be executed.
+<p><var>name</var> is referenced in the field definition. <var>command</var> is the shell command to be executed.
 </p>
-<a name="Anonymization"></a>
-<h4 class="subheading">Anonymization</h4>
-<p>Keyword <code>anonymize</code> defines a set of fields which will be anonymized by using command line option <samp>-A,--anonymize</samp>
-is given. Ffe uses non-reversible anonymization methods and preserves the original field length.
+<span id="Anonymization"></span><h4 class="subheading">Anonymization</h4>
+<p>Keyword <code>anonymize</code> defines a set of fields that will be anonymized when the command line option <samp>-A,--anonymize</samp>
+is given. <code>ffe</code> uses non-reversible anonymization methods and preserves the original field length.
 </p>
 <p>Notation:
 <br>
@@ -1004,7 +973,7 @@ is given. Ffe uses non-reversible anonymization methods and preserves the origin
 Anonymize options:
 </p><dl compact="compact">
 <dt><code>method <var>field</var> <var>method</var> <var>start</var> <var>length</var> <var>parameter</var></code></dt>
-<dd><p>All fields named as <var>field</var> in the current structure will be anonymized using method <var>method</var>.
+<dd><p>All fields named <var>field</var> in the current structure will be anonymized using method <var>method</var>.
 As default the whole field is anonymized. Some parts of the field can be left non-anonymized using
 <var>start</var> and <var>length</var>. <var>start</var> is the byte position where the anonymization starts, first byte is number 1.
 If <var>start</var> is negative the anonymization starts from the end of the field.
@@ -1024,7 +993,7 @@ Values for <var>method</var>:
 <dt><code>HASH</code></dt>
 <dt><code>NHASH</code></dt>
 <dd><p>Field will be filled with data from hash calculated from the original field. 
-This method yields always the same result with same input. The hash length in bytes can be given with <var>parameter</var>.
+This method always yields the same result with the same input. The hash length in bytes can be given with <var>parameter</var>.
 Default hash length is 16, valid values for hash length are 16, 32 and 64.
 </p></dd>
 </dl>
@@ -1033,8 +1002,7 @@ For binary fields all byte values are used. BCD coded fields are always filled w
 </p></dd>
 </dl>
 
-<a name="Command-Substitution"></a>
-<h4 class="subheading">Command Substitution</h4>
+<span id="Command-Substitution"></span><h4 class="subheading">Command Substitution</h4>
 <p>Command Substitution allows the output of a command to replace parts of the configuration file. Syntax for 
 command substitution is:
 <br>
@@ -1065,10 +1033,9 @@ the command, with any trailing newlines deleted. Command substitutions may not b
 </dl>
 <p>If variable is already set it will not be replaced.
 </p>
-<a name="Input-Preprocessor"></a>
-<h4 class="subheading">Input Preprocessor</h4>
-<p>It is possible to define an input preprosessor for <code>ffe</code>. An input preprocessor is simply an executable program
-which writes the contents of the input file to standard output which will be read by <code>ffe</code>. If the input preprosessor
+<span id="Input-Preprocessor"></span><h4 class="subheading">Input Preprocessor</h4>
+<p>It is possible to define an input preprocessor for <code>ffe</code>. An input preprocessor is simply an executable program
+which writes the contents of the input file to standard output which will be read by <code>ffe</code>. If the input preprocessor
 does not write any characters on its standard output, then <code>ffe</code> uses the original file.
 </p>
 <p>To set up an input preprocessor, set the <code>FFEOPEN</code> environment variable to a command line which will invoke your input preprocessor.
@@ -1077,20 +1044,18 @@ which will be replaced by the input filename when the input preprocessor command
 </p>
 <p>The input preprocessor is not used if <code>ffe</code> is reading standard input.
 </p>
-<p>Convenient way is to use <code>lesspipe</code> (or <code>lesspipe.sh</code>), which is available in many UNIX-systems, for example
+<p>A convenient way is to use <code>lesspipe</code> (or <code>lesspipe.sh</code>), which is available in many UNIX-systems, for example
 <br>
 </p><div class="example">
 <pre class="example">export FFEOPEN=&quot;/usr/bin/lesspipe %s&quot;
 </pre></div>
 
-<p>Using the example above is it possible to give a zipped input file to <code>ffe</code>, then the input processor will unzip the
+<p>Using the example above it is possible to give a zipped input file to <code>ffe</code>, then the input processor will unzip the
 file before it is processed by <code>ffe</code>.
 </p>
 <hr>
-<a name="Guessing"></a>
-<a name="Guessing-1"></a>
-<h3 class="section">3.3 Guessing</h3>
-<a name="index-guess"></a>
+<span id="Guessing"></span><span id="Guessing-1"></span><h3 class="section">3.3 Guessing</h3>
+<span id="index-guess"></span>
 <p>If <samp>-s</samp> is not given, <code>ffe</code> tries to guess the input structure. 
 </p>
 <p>When guessing binary data <code>ffe</code> reads the first block of input data and tries to match the structure definitions
@@ -1100,13 +1065,13 @@ from configuration file to that block. The input block size is the maximum binar
 from configuration file to input stream. If all lines match one and only one structure, the structure is used
 for reading the input file.
 </p>
-<p>Guessing uses following execution cycle:
+<p>Guessing uses the following execution cycle:
 </p>
 <ol>
-<li> A input line or a binary block is read
+<li> An input line or a binary block is read
 </li><li> All record <code>id</code>&rsquo;s are compared to the input data, if all <code>id</code>&rsquo;s of a record match 
-the input date and the
-records line length matches the total length (or total count for separated structure) of the fields,
+the input data and the
+record&rsquo;s line length matches the total length (or total count for separated structure) of the fields,
 the record is considered to match the input line. If there are no <code>id</code>&rsquo;s, 
 only the line length or field count is checked. In case of binary data only  <code>id</code>&rsquo;s are used in matching.
 </li><li> In case of text data: If all lines match at least one of the records in a particular structure, the structure is considered as selected. 
@@ -1118,11 +1083,9 @@ There must be only one structure matching all lines used for guessing.
 
 
 <hr>
-<a name="Limits"></a>
-<a name="Limitations"></a>
-<h3 class="section">3.4 Limitations</h3>
-<a name="index-big-files"></a>
-<a name="index-limits"></a>
+<span id="Limits"></span><span id="Limitations"></span><h3 class="section">3.4 Limitations</h3>
+<span id="index-big-files"></span>
+<span id="index-limits"></span>
 
 <p>At least in GNU/Linux <code>ffe</code> should be able to handle big files (&gt; 4 GB), other
 systems are not tested.
@@ -1131,12 +1094,9 @@ systems are not tested.
 regular expression functions (regcomp, regexec, &hellip;) are available.
 </p>
 <hr>
-<a name="ffe-configuration"></a>
-<a name="How-ffe-works"></a>
-<h2 class="chapter">4 How <code>ffe</code> works</h2>
+<span id="ffe-configuration"></span><span id="How-ffe-works"></span><h2 class="chapter">4 How <code>ffe</code> works</h2>
 <p>Following examples use two different input files: 
-</p><a name="Fixed-length-example"></a>
-<h4 class="subheading">Fixed length example</h4>
+</p><span id="Fixed-length-example"></span><h4 class="subheading">Fixed length example</h4>
 <p>Fixed length personnel file with header and trailer, line (record) is identified by the
 first byte (H = Header, E = Employee, B = Boss, T = trailer).
 </p><div class="example">
@@ -1179,8 +1139,7 @@ $
 }
 </pre></div>
 
-<a name="Separated-example"></a>
-<h4 class="subheading">Separated example</h4>
+<span id="Separated-example"></span><h4 class="subheading">Separated example</h4>
 <p>Same file as above, but now separated by comma.
 </p>
 <div class="example">
@@ -1195,7 +1154,7 @@ $
 </pre></div>
 
 <p>Structure for reading file above. Note that the field lengths are not needed in separated format. Length
-is need if the separated data is to be printed in fixed length format.
+is needed if the separated data is to be printed in fixed length format.
 </p>
 <div class="example">
 <pre class="example">structure personel_sep {
@@ -1224,8 +1183,7 @@ is need if the separated data is to be printed in fixed length format.
 }
 </pre></div>
 
-<a name="Printing-in-XML-format"></a>
-<h4 class="subheading">Printing in XML format</h4>
+<span id="Printing-in-XML-format"></span><h4 class="subheading">Printing in XML format</h4>
 <p>Data in examples above can be printed in XML using output definition like:
 </p>
 <div class="example">
@@ -1277,8 +1235,7 @@ is need if the separated data is to be printed in fixed length format.
   &lt;count&gt;0004&lt;/count&gt;
  &lt;/trailer&gt;
 </pre></div>
-<a name="Printing-sql-commands"></a>
-<h4 class="subheading">Printing sql commands</h4>
+<span id="Printing-sql-commands"></span><h4 class="subheading">Printing sql commands</h4>
 <p>Data in examples above can be loaded to database by generated sql commands. Note that the header and trailer
 are not loaded, because only fields &lsquo;<samp>FirstName</samp>&rsquo;,&lsquo;<samp>LastName</samp>&rsquo; and &lsquo;<samp>Age</samp>&rsquo; are printed and &lsquo;<samp>no-data-print</samp>&rsquo;
 is set as no. This prevents the &lsquo;<samp>record_header</samp>&rsquo; and &lsquo;<samp>record_trailer</samp>&rsquo; to be printed for file header and trailer.
@@ -1310,8 +1267,7 @@ insert into employee values('Ridge','Forrester','31');
 commit
 quit
 </pre></div>
-<a name="Human-readable-output"></a>
-<h4 class="subheading">Human readable output</h4>
+<span id="Human-readable-output"></span><h4 class="subheading">Human readable output</h4>
 <p>This output format shows the fields in format suitable for displaying in screen or printing.
 </p>
 <div class="example">
@@ -1360,8 +1316,7 @@ quit
   count=0004
 </pre></div>
 
-<a name="HTML-table"></a>
-<h4 class="subheading">HTML table</h4>
+<span id="HTML-table"></span><h4 class="subheading">HTML table</h4>
 <p>Personnel data can be displayed as HTML table using output like:
 </p>
 <div class="example">
@@ -1414,8 +1369,7 @@ quit
 &lt;/html&gt;
 </pre></div>
 
-<a name="Using-expression"></a>
-<h4 class="subheading">Using expression</h4>
+<span id="Using-expression"></span><h4 class="subheading">Using expression</h4>
 <p>Printing only Scott&rsquo;s record using expression with previous example:
 </p>
 <p><code>ffe -p html -f FirstName,LastName,Age -e FirstName^Scott personnel.fix</code>
@@ -1440,8 +1394,7 @@ quit
 &lt;/html&gt;
 </pre></div>
 
-<a name="Using-replace"></a>
-<h4 class="subheading">Using replace</h4>
+<span id="Using-replace"></span><h4 class="subheading">Using replace</h4>
 <p>Make all bosses and write a new personnel file printing the fields in fixed length format
 using directive <code>%D</code>:
 </p>
@@ -1466,8 +1419,7 @@ T0004
 $
 </pre></div>
 
-<a name="Using-constant"></a>
-<h4 class="subheading">Using constant</h4>
+<span id="Using-constant"></span><h4 class="subheading">Using constant</h4>
 <p>The length of the fields FirstName and LastName in fixed length format will be made two bytes longer.
 This will be done by printing a constant after those two fields.
 We use dots instead of spaces in order to make change more visible.
@@ -1530,8 +1482,7 @@ T0004
 $
 </pre></div>
 
-<a name="Using-lookup-table"></a>
-<h4 class="subheading">Using lookup table</h4>
+<span id="Using-lookup-table"></span><h4 class="subheading">Using lookup table</h4>
 <p>Lookup table is used to explain the EmpTypes contents in output format <code>nice</code>:
 </p>
 <p>Lookup definition:
@@ -1619,8 +1570,7 @@ $
   count=0004
 </pre></div>
 
-<a name="External-lookup-file"></a>
-<h4 class="subheading">External lookup file</h4>
+<span id="External-lookup-file"></span><h4 class="subheading">External lookup file</h4>
 <p>In previous example the lookup data could be read from external file like:
 </p>
 <div class="example">
@@ -1641,8 +1591,7 @@ $
 }
 </pre></div>
 
-<a name="Making-universal-csv-reader-using-command-substitution"></a>
-<h4 class="subheading">Making universal csv reader using command substitution</h4>
+<span id="Making-universal-csv-reader-using-command-substitution"></span><h4 class="subheading">Making universal csv reader using command substitution</h4>
 <p>Command substitution can be used to make a configuration for reading any csv file.
 The number of fields will be read from the first file using awk. 
 Input file names and date are printed in the file header:
@@ -1663,8 +1612,7 @@ output default {
 }
 </pre></div>
 
-<a name="Reading-binary-data"></a>
-<h4 class="subheading">Reading binary data</h4>
+<span id="Reading-binary-data"></span><h4 class="subheading">Reading binary data</h4>
 <p>A binary block having a 3 byte text (ABC) in 5 bytes long space, one byte integer (35), a 32 bit integer (12345678), a double (345.385), a 3 byte bcd number (45112) and a 4 byte hexadecimal data (f15a9188) can be read using following configuration:
 </p>
 <div class="example">
@@ -1739,8 +1687,7 @@ machine, same result can be achieved with different configuration:
 </pre></div>
 <p>Bytes are printed starting from the end of the data.
 </p>
-<a name="Printing-nested-XML"></a>
-<h4 class="subheading">Printing nested XML</h4>
+<span id="Printing-nested-XML"></span><h4 class="subheading">Printing nested XML</h4>
 <p>The keyword <code>level</code> in record definition can be used to print data in multi-level nested form. In this
 example a parent row is in level one and a child row is in level two. Children after a parent row belongs
 to the parent before child rows, so they are enclosed in a parent element.
@@ -1839,8 +1786,7 @@ output nested_xml
  &lt;/parent&gt;
 </pre></div>
 
-<a name="Some-examples-put-in-a-single-file"></a>
-<h4 class="subheading">Some examples put in a single file</h4>
+<span id="Some-examples-put-in-a-single-file"></span><h4 class="subheading">Some examples put in a single file</h4>
 <div class="example">
 <pre class="example">structure personel_fix {
     type fixed
@@ -1958,8 +1904,7 @@ lookup Type
 }   
 </pre></div>
 
-<a name="Anonymization-1"></a>
-<h4 class="subheading">Anonymization</h4>
+<span id="Anonymization-1"></span><h4 class="subheading">Anonymization</h4>
 <p>Anonymize fields FirstName, LastName and Age for personnel data:
 </p><div class="example">
 <pre class="example">anonymize personnel
@@ -2033,8 +1978,7 @@ $ffe -pnice personnel_anon.fix
 <p>FirstName and LastName have preserved the first letter because anonymization started from the second byte. Age is a two digit random number.
 Name fields will get the same anonymized value for each run, but Age will have a random value for each run.
 </p>
-<a name="Using-ffe-to-test-file-integrity"></a>
-<h4 class="subheading">Using <code>ffe</code> to test file integrity</h4>
+<span id="Using-ffe-to-test-file-integrity"></span><h4 class="subheading">Using <code>ffe</code> to test file integrity</h4>
 <p><code>ffe</code> can be used to check flat file integrity, because <code>ffe</code> 
 checks for all lines the line length and id&rsquo;s for fixed length structure 
 and field count and id&rsquo;s for separated structure.
@@ -2054,11 +1998,9 @@ ffe: Invalid input line in file 'inputfileD', line 12
 </pre></div>
 
 <hr>
-<a name="Problems"></a>
-<a name="Reporting-Bugs"></a>
-<h2 class="chapter">5 Reporting Bugs</h2>
-<a name="index-bugs"></a>
-<a name="index-problems"></a>
+<span id="Problems"></span><span id="Reporting-Bugs"></span><h2 class="chapter">5 Reporting Bugs</h2>
+<span id="index-bugs"></span>
+<span id="index-problems"></span>
 
 <p>If you find a bug in <code>ffe</code>, please send electronic mail to
 <a href="mailto:tjsa@iki.fi">tjsa@iki.fi</a>.  Include the version number, which you can find by
@@ -2070,23 +2012,23 @@ output that the program produced and the output you expected.
 <a href="mailto:tjsa@iki.fi">tjsa@iki.fi</a>.  The author will try to help you out, although he
 may not have time to fix your problems.
 </p>
-<a name="SEC_Contents"></a>
+<span id="SEC_Contents"></span>
 <h2 class="contents-heading">Table of Contents</h2>
 
 <div class="contents">
 
 <ul class="no-bullet">
-  <li><a name="toc-Preliminary-information" href="#Overview">1 Preliminary information</a></li>
-  <li><a name="toc-Samples-using-ffe" href="#Samples">2 Samples using <code>ffe</code></a></li>
-  <li><a name="toc-How-to-run-ffe" href="#Invoking-ffe">3 How to run <code>ffe</code></a>
+  <li><a id="toc-Preliminary-information" href="#Overview">1 Preliminary information</a></li>
+  <li><a id="toc-Samples-using-ffe" href="#Samples">2 Samples using <code>ffe</code></a></li>
+  <li><a id="toc-How-to-run-ffe" href="#Invoking-ffe">3 How to run <code>ffe</code></a>
   <ul class="no-bullet">
-    <li><a name="toc-Program-invocation" href="#Invocation">3.1 Program invocation</a></li>
-    <li><a name="toc-Configuration-1" href="#Configuration">3.2 Configuration</a></li>
-    <li><a name="toc-Guessing-1" href="#Guessing">3.3 Guessing</a></li>
-    <li><a name="toc-Limitations" href="#Limits">3.4 Limitations</a></li>
+    <li><a id="toc-Program-invocation" href="#Invocation">3.1 Program invocation</a></li>
+    <li><a id="toc-Configuration-1" href="#Configuration">3.2 Configuration</a></li>
+    <li><a id="toc-Guessing-1" href="#Guessing">3.3 Guessing</a></li>
+    <li><a id="toc-Limitations" href="#Limits">3.4 Limitations</a></li>
   </ul></li>
-  <li><a name="toc-How-ffe-works" href="#ffe-configuration">4 How <code>ffe</code> works</a></li>
-  <li><a name="toc-Reporting-Bugs" href="#Problems">5 Reporting Bugs</a></li>
+  <li><a id="toc-How-ffe-works" href="#ffe-configuration">4 How <code>ffe</code> works</a></li>
+  <li><a id="toc-Reporting-Bugs" href="#Problems">5 Reporting Bugs</a></li>
 </ul>
 </div>
 

@@ -67,16 +67,16 @@ static int lineno = 0;
 
 #define COMMAND_LEN 128
 static size_t command_len = COMMAND_LEN;
-static char *command;                    /* used in command substituion */
+static char *command;                    /* used in command substitution */
 static char *cs_temp_file = NULL;
 
 /* structure containing one rc-file option definition */
 struct rc_option {
     char *name;              /* the name */
-    char *parameters;        /* paramters option must/may have */
+    char *parameters;        /* parameters option must/may have */
 };
 
-char *values[100];            /* poister to option name and parameters */
+char *values[100];            /* pointer to option name and parameters */
 
 /* rc-file option parameter pictures 
    M_ = mandatory
@@ -371,8 +371,8 @@ execute_child(char *command)
 
 
 
-/* reads a chracter from the rc-file. */
-/* if command substition is used, char is read from child process */
+/* reads a character from the rc-file. */
+/* if command substitution is used, char is read from child process */
 int
 read_char()
 {

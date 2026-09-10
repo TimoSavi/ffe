@@ -132,7 +132,7 @@ Before executing the \fIcommand\fR ffe sets few environment variables:
 \fBFFE_STRUCTURE\fR
 The name of the structure given using \-s,\-\-structure.
 .TP 
-\fBFFE_OUIPUT\fR
+\fBFFE_OUTPUT\fR
 The name of the output file given using \-o,\-\-output.
 .TP 
 \fBFFE_FORMAT\fR
@@ -187,11 +187,11 @@ In a multi\-record binary structure every record must have at least one \fBid\fR
 \fBfield\fR \fIname\fR|\fBFILLER\fR|\fB*\fR [\fIlength\fR]|\fB*\fR [\fIlookup\fR]|\fB*\fR [\fIoutput\fR]
 Specifies one field in a text input structure. \fIlength\fR is mandatory for fixed length input structure except for the last field. If the last field of a fixed length input structure has a \fB*\fR in place of \fIlength\fR then the last field can have arbitrary length.
 
-Length is also used for printing fields in fixed length format using the \fB%D\fR or \fB%D\fR directive. The order of fields in configuration file is essential, it specifies the field order in a record.
+Length is also used for printing fields in fixed length format using the \fB%D\fR or \fB%C\fR directive. The order of fields in configuration file is essential, it specifies the field order in a record.
 
-If '*' is given instead of the name,  then the 'name' will be the ordinal number of the field, or if the 'header' option has value 'first' or 'all', then the name of the field will taken from the header line (first line of the input).
+If '*' is given instead of the name,  then the 'name' will be the ordinal number of the field, or if the 'header' option has value 'first' or 'all', then the name of the field will be taken from the header line (first line of the input).
 
-If \fIlookup\fR is given then the fields contents is used to  make a lookup in lookup table \fIlookup\fR. If length is not needed (separated format) but lookup is needed, use asterisk (*) in place of length definition.
+If \fIlookup\fR is given then the field's contents is used to  make a lookup in lookup table \fIlookup\fR. If length is not needed (separated format) but lookup is needed, use asterisk (*) in place of length definition.
 
 If \fIoutput\fR is given field is printed using output \fIoutput\fR. Use asterisk in place of lookup if lookup is not needed.
 
@@ -375,7 +375,7 @@ Field contents. Binary integer is printed as a decimal value. Floating point num
 Field contents, right padded to the field length (requires length definition for the field).
 .TP 
 \fB%C\fR
-Field contents, right padded to the field length (requires length definition for the field). Output field is cut if input field is longer that field length.
+Field contents, right padded to the field length (requires length definition for the field). Output field is cut if input field is longer than field length.
 .TP 
 \fB%x\fR
 Unsigned hexadecimal value of a binary integer. Other fields are printed using directive \fB%d\fR. 
@@ -432,10 +432,10 @@ All fields are terminated by \fIstring\fR, except the last field of the record. 
 \fIpicture\fR is printed after the record content. Default is newline.
 .TP 
 \fBjustify\fR \fBleft\fR|\fBright\fR|\fIchar\fR
-Fields are left or right justified. \fIchar\fR justifies output according the first occurrence of \fIchar\fR in the data picture. Default is left.
+Fields are left or right justified. \fIchar\fR justifies output according to the first occurrence of \fIchar\fR in the data picture. Default is left.
 .TP 
 \fBindent\fR \fIstring\fR
-Record contents is intended by \fIstring\fR. Field contents is intended by two times the \fIstring\fR. Default is not to indent.
+Record contents is indented by \fIstring\fR. Field contents is indented by two times the \fIstring\fR. Default is not to indent.
 .TP 
 \fBfield\-list\fR \fIname1\fR,\fIname2\fR,...
 Only fields or constants named as \fIname1\fR,\fIname2\fR,... are printed, same effect as has '\-f' option. Default is to print all the fields. Fields are also printed in the same order as they are listed. 
@@ -459,10 +459,10 @@ If a record has a level and group name defined, \fIstring\fR is printed before t
 If a record has a level and group name defined, \fIstring\fR is printed after the records in lower levels or if the group name has changed in the same level or if a higher level record is found.
 .TP 
 \fBelement_header\fR \fIstring\fR
-If record has a level and header name defined, \fIstring\fR is printed before the records contents.
+If record has a level and header name defined, \fIstring\fR is printed before the record's contents.
 .TP 
-\fBelement_header\fR \fIstring\fR
-If record has a level and header name defined, \fIstring\fR is printed after the records contents.  
+\fBelement_trailer\fR \fIstring\fR
+If record has a level and header name defined, \fIstring\fR is printed after the record's contents.  
 .TP 
 \fBhex\-caps\fR \fByes\fR|\fBno\fR
 Print hexadecimal numbers in capital letters. Default is no.
@@ -499,7 +499,7 @@ when the \fIname\fR appears in a field list, \fIvalue\fR will be printed for eve
 
 .SS Input Preprocessor
 
-It is possible to define an input preprosessor for \fBffe\fR. An input preprocessor is simply an executable program which writes the contents of the input file to standard output which will be read by \fBffe\fR. If the input preprosessor does not write any characters on its standard output, then \fBffe\fR uses the original file.
+It is possible to define an input preprocessor for \fBffe\fR. An input preprocessor is simply an executable program which writes the contents of the input file to standard output which will be read by \fBffe\fR. If the input preprocessor does not write any characters on its standard output, then \fBffe\fR uses the original file.
 
 To set up an input preprocessor, set the \fBFFEOPEN\fR environment variable to a command line which will invoke your input preprocessor. This command line should include one occurrence of the string \fB%s\fR, which will be replaced by the input filename when the input preprocessor command is invoked.
 

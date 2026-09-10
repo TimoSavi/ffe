@@ -103,7 +103,7 @@
 #define EXACT 1
 #define LONGEST 2
 
-/* contains field names from include-option or from -f paramter */
+/* contains field names from include-option or from -f parameter */
 struct include_field {
     char *name;
     int found;  /* does this belong to any record */
@@ -226,7 +226,7 @@ struct field {
     char *name;
     char *const_data;
     int type;     /* field type ASC,CHAR,SHORT,.... */
-    int endianess; /* binary data endianess */
+    int endianess; /* binary data endianness */
     int position; /* first position = 0 byte position for fixed, first position = 1 for field number for separated */
     int bposition; /* position in current input buffer */
     int length;
@@ -346,7 +346,7 @@ struct input_file {
 #define F_UINT 10
 #define F_HEX 11
 
-/* endianess */
+/* endianness */
 #define F_UNKNOWN_ENDIAN 0
 #define F_BIG_ENDIAN 1
 #define F_LITTLE_ENDIAN 3

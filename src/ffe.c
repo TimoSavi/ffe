@@ -217,13 +217,13 @@ help(FILE *stream)
     fprintf(stream,"-l, --loose\n");
     fprintf(stream,"\t\tAn invalid input line does not cause %s to abort.\n",program);
     fprintf(stream,"-r, --replace=FIELD=VALUE\n");
-    fprintf(stream,"\t\tReplace FIELDs contents with VALUE in output.\n");
+    fprintf(stream,"\t\tReplace FIELD\'s contents with VALUE in output.\n");
     fprintf(stream,"-d, --debug\n");
     fprintf(stream,"\t\tWrite invalid input lines to error log.\n");
     fprintf(stream,"-I, --info\n");
     fprintf(stream,"\t\tShow the structure information and exit.\n");
     fprintf(stream,"-A, --anonymize=ANONYMIZE\n");
-    fprintf(stream,"\t\tUse anonymization ANONYMIZE to anomymize certain input fields.\n");
+    fprintf(stream,"\t\tUse anonymization ANONYMIZE to anonymize certain input fields.\n");
     fprintf(stream,"-?, --help\n");
     fprintf(stream,"\t\tDisplay this help and exit.\n");
     fprintf(stream,"-V, --version\n");
@@ -249,13 +249,13 @@ help(FILE *stream)
     fprintf(stream,"-l\n");
     fprintf(stream,"\t\tAn invalid input line does not cause %s to abort.\n",program);
     fprintf(stream,"-r FIELD=VALUE\n");
-    fprintf(stream,"\t\tReplace FIELDs contents with VALUE in output.\n");
+    fprintf(stream,"\t\tReplace FIELD\'s contents with VALUE in output.\n");
     fprintf(stream,"-d\n");
     fprintf(stream,"\t\tWrite invalid input lines to error log.\n");
     fprintf(stream,"-I\n");
     fprintf(stream,"\t\tShow the structure information and exit.\n");
     fprintf(stream,"-A ANONYMIZE\n");
-    fprintf(stream,"\t\tUse anonymization ANONYMIZE to anomymize certain input fields.\n");
+    fprintf(stream,"\t\tUse anonymization ANONYMIZE to anonymize certain input fields.\n");
     fprintf(stream,"-?\n");
     fprintf(stream,"\t\tDisplay this help and exit.\n");
     fprintf(stream,"-V\n");
@@ -507,7 +507,7 @@ check_rc(char *use_output)
                 } else
                 {
                     errors++;
-                    fprintf(stderr,"%s: No record named as '\%s\' in structure \'%s\'\n",program,r->fields_from,s->name);
+                    fprintf(stderr,"%s: No record named \'%s\' in structure \'%s\'\n",program,r->fields_from,s->name);
                 }
             }
 
@@ -594,7 +594,7 @@ check_rc(char *use_output)
                     if(f->lookup == NULL)
                     {
                         errors++;
-                        fprintf(stderr,"%s: No lookup table named as '%s'\n",program,f->lookup_table_name);
+                        fprintf(stderr,"%s: No lookup table named '%s'\n",program,f->lookup_table_name);
                     }
                 }
 
@@ -613,7 +613,7 @@ check_rc(char *use_output)
                     f->p = search_pipe(f->pipe_name);
                     if(f->p == NULL) {
                         errors++;
-                        fprintf(stderr,"%s: No filter named as '%s'\n",program,f->pipe_name);
+                        fprintf(stderr,"%s: No filter named '%s'\n",program,f->pipe_name);
                     }
                 }
 

@@ -69,12 +69,12 @@ void init_libgcrypt()
 
 
 
-/* read field dta from buffer and write it in normalized form to nbuffer,
+/* read field data from buffer and write it in normalized form to nbuffer,
  * return nbuffer data length
  * rules:
- * - binary data (execpt little endian hex values) and text n fixed and separated data is written as it is
+ * - binary data (except little endian hex values) and text in fixed and separated data is written as it is
  * - bcd values are written as clear text numbers
- * - little endian hex vlaues are written in big endian order
+ * - little endian hex values are written in big endian order
  */
 static int get_normalized_field(struct field *f,char *type,uint8_t quote,int len,uint8_t *buffer,uint8_t *nbuffer)
 {

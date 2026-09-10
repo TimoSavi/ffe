@@ -44,13 +44,13 @@ check_system_endianess()
 {
     uint32_t l = LONG_INT;
 
-    if(target == NULL) target = xmalloc(target_size); // conversion buffer is reserved with malloc in order to ensure proper aligment
+    if(target == NULL) target = xmalloc(target_size); // conversion buffer is reserved with malloc in order to ensure proper alignment
 
     if(memcmp(&l,be,4) == 0) return F_BIG_ENDIAN;
     if(memcmp(&l,le,4) == 0) return F_LITTLE_ENDIAN;
     if(memcmp(&l,pe,4) == 0)
     {
-        fprintf(stderr,"Pdp endianess is not supported");
+        fprintf(stderr,"PDP endianness is not supported\n");
     }
     return F_UNKNOWN_ENDIAN;
 }

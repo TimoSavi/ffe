@@ -1,4 +1,4 @@
-This is ffe.info, produced by makeinfo version 6.5 from ffe.texi.
+This is ffe.info, produced by makeinfo version 6.7 from ffe.texi.
 
 This file documents version 0.4.0a of 'ffe', a flat file extractor.
 
@@ -58,8 +58,8 @@ File: ffe.info,  Node: Overview,  Next: Samples,  Prev: Top,  Up: Top
 1 Preliminary information
 *************************
 
-The 'ffe' is a program to extract fields from text and binary flat files
-and to print them in different formats.  The input file structure and
+'ffe' is a program to extract fields from text and binary flat files and
+to print them in different formats.  The input file structure and
 printing definitions are specified in a configuration file, which is
 always required.  Default configuration file is '~/.fferc' ('ffe.rc' in
 windows).
@@ -68,7 +68,7 @@ windows).
 systems.  'ffe' can read from standard input and write to standard
 output, so it can be used as a part of a pipeline.
 
-   There is also binary distribution for windows.
+   There is also a binary distribution for Windows.
 
 
 File: ffe.info,  Node: Samples,  Next: Invoking ffe,  Prev: Overview,  Up: Top
@@ -77,7 +77,7 @@ File: ffe.info,  Node: Samples,  Next: Invoking ffe,  Prev: Overview,  Up: Top
 *********************
 
 One example of using 'ffe' for printing personnel information in XML
-format from fixed length flat file:
+format from a fixed-length flat file:
 
      $ cat personnel
      john     Ripper       23
@@ -214,13 +214,13 @@ The format for running the 'ffe' program is:
 '--loose'
      Normally 'ffe' stops when it encounters an input line or binary
      block which doesn't match any of the records in selected structure.
-     Defining this option causes 'ffe' continue despite the error.  Note
-     that invalid lines are reported only for text input.  In case of
-     binary input next valid block is silently searched.
+     Defining this option causes 'ffe' to continue despite the error.
+     Note that invalid lines are reported only for text input.  In case
+     of binary input next valid block is silently searched.
 
 '-r'
 '--replace=FIELD=VALUE'
-     Replace FIELDs contents with VALUE in output.  VALUE can contain
+     Replace FIELD's contents with VALUE in output.  VALUE can contain
      same directives as output option 'data'.
 
 '-d'
@@ -231,7 +231,8 @@ The format for running the 'ffe' program is:
 '-I'
 '--info'
      Show structure information in the configuration file and exit
-     successfully.  For every structure following information in shown:
+     successfully.  For every structure the following information is
+     shown:
      Structures: Name, type and maximum record length.
      Records: Name and length
      Fields: Name, position and length.  First position is number one.
@@ -262,9 +263,9 @@ evaluate to true.
    If VALUE starts with string 'file:' then the rest of VALUE is
 considered as a file name.  Every line in file is used as VALUE in
 comparison.  Comparison evaluates true if one or more values matches, so
-this makes possible use several different values in comparison.  *Note*:
-The file size is limited by available memory because the file contents
-is loaded to memory.
+this makes it possible to use several different values in comparison.
+*Note*: The file size is limited by available memory because the file
+contents is loaded to memory.
 
    When comparing binary fields the VALUE must have the representation
 which can be shown using the '%d' output directive.  Note that the
@@ -397,14 +398,14 @@ A structure can contain following options:
      as _first_ or _all_, the first line of the first input file is
      considered as header line containing the names of the fields.
      _first_ means that only the first file has a header, _all_ means
-     means that all files have a header, although the names are still
-     taken from the header of the first file.  Header line is handled
-     according the record definition, meaning that the name positions,
-     separators etc.  are the same as for the fields.  Binary files
-     cannot have a header.
+     that all files have a header, although the names are still taken
+     from the header of the first file.  Header line is handled
+     according to the record definition, meaning that the name
+     positions, separators etc.  are the same as for the fields.  Binary
+     files cannot have a header.
 
 'output NAME|no|raw'
-     All records belonging to this structure are printed according
+     All records belonging to this structure are printed according to
      output format name.  Default is to use output named as 'default'.
      'no' prints nothing and 'raw' prints only the original data.
 
@@ -436,13 +437,13 @@ A record can contain following options:
      position POSITION.  For fixed length and binary input the position
      is the byte position of input record and for separated input the
      POSITION is the POSITION'th field of the input record.  Positions
-     starts always from one.
+     always start from one.
 
      A record definition can contain several id's, then all id's must
      match the input line ('id''s are _and-ed_).
 
      Non printable characters can be escaped as '\xnn', where 'nn' is
-     characters hexadecimal value.
+     the character's hexadecimal value.
 
 'field NAME|FILLER|* [LENGTH]|* [LOOKUP]|* [OUTPUT]|* [FILTER]|* [CONVERSION]'
      Defines a field in a text input structure.  LENGTH is mandatory for
@@ -451,8 +452,8 @@ A record can contain following options:
      The last field of a fixed length input structure can have a _*_ in
      place of LENGTH.  That means that the last field has no exact
      length specified and it gets the remainder of the input line after
-     all other fields.  This allows a fixed record to have arbitrary
-     long last field.
+     all other fields.  This allows a fixed record to have an
+     arbitrarily long last field.
 
      Length is also used for printing the fields in fixed length format
      (directive '%D' in output definitions).
@@ -615,22 +616,22 @@ A record can contain following options:
      in fixed length structure.  RECORD_LENGTH is assumed to contain the
      total length of the record.  VARIABLE_LENGTH_FIELD is the field
      having variable length.  The length of VARIABLE_LENGTH_FIELD is
-     calculated by subtracting the total length of the all other fields
-     from the length read from RECORD_LENGTH.
+     calculated by subtracting the total length of all other fields from
+     the length read from RECORD_LENGTH.
      The length given by keyword FIELD for VARIABLE_LENGTH_FIELD is
      ignored.  After calculating the length it is adjusted by ADJUST.
      ADJUST can be used in cases where the length read from
      VARIABLE_LENGTH_FIELD does not contain the total length of the
-     record.  variable-length can be used with binary or fixed lengths
+     record.  variable-length can be used with binary or fixed-length
      structures only.
 
 Output
 ------
 
-Keyword 'output' specifies a output format for formatting the input data
-for output.  Formatting is controlled using options and printf style
-directives.  An output definition is independent from structure, so one
-output format can be used with different input file formats.
+Keyword 'output' specifies an output format for formatting the input
+data for output.  Formatting is controlled using options and printf
+style directives.  An output definition is independent from structure,
+so one output format can be used with different input file formats.
 
 The output notation:
 
@@ -711,15 +712,15 @@ Output options:
      PICTURE is printed once after file contents.
 'header PICTURE'
      If given, then the header line describing the field names is
-     printed before records.  Every field name is printed according the
-     PICTURE using the same separator and field length as given for the
-     fields.  Picture can contain only '%n' directive.
+     printed before records.  Every field name is printed according to
+     the PICTURE using the same separator and field length as given for
+     the fields.  Picture can contain only '%n' directive.
 'data PICTURE'
-     Field contents is printed according PICTURE.
+     Field contents is printed according to PICTURE.
 'lookup PICTURE'
      If current field is related to lookup table, then this PICTURE is
-     used instead of picture from 'data'.  This makes possible to use
-     different picture when the field is related to a lookup table.
+     used instead of picture from 'data'.  This makes it possible to use
+     a different picture when the field is related to a lookup table.
      Default is to use the picture from 'data'.
 'separator STRING'
      All fields are terminated by STRING, except the last field of the
@@ -731,13 +732,13 @@ Output options:
      PICTURE is printed after the record content.  Default is newline.
 'justify left|right|CHAR'
      The output from the 'data' option is left or right justified.  CHAR
-     justifies output according the first occurrence of CHAR in the data
-     picture.  Default is left.
+     justifies output according to the first occurrence of CHAR in the
+     data picture.  Default is left.
 'indent STRING'
-     Record contents is intended by STRING.  Field contents is intended
+     Record contents is indented by STRING.  Field contents is indented
      by two times the string.  Default is not to indent.  If file
      contents is printed in hierarchical form (keyword 'level' in record
-     definition) then contents is indented according the level of a
+     definition) then contents is indented according to the level of a
      record.
 'field-list NAME1,NAME2,...'
      Only fields and constants named as NAME1,NAME2,... are printed,
@@ -745,19 +746,19 @@ Output options:
      constants.  Fields and constants are also printed in the same order
      as they are listed.
 'no-data-print yes|no'
-     If 'field-list' is given and and this is set as no and none of the
-     fields in 'field-list' does not belong to the current record, then
-     the 'record_header' and 'record_trailer' are not printed.  Default
-     is yes.
+     If 'field-list' is given and this is set to no, and none of the
+     fields in 'field-list' belong to the current record, then the
+     'record_header' and 'record_trailer' are not printed.  Default is
+     yes.
 'field-empty-print yes|no'
      When set as no, nothing is printed for the fields which consist
      entirely of characters from 'empty-chars'.  If none of the fields
      of a record are printed, then the printing of 'record_trailer' is
      also suppressed.  Default is yes.
 'empty-chars STRING'
-     STRING specifies a set of characters which consist an "empty"
-     field.  Default is " \f\n\r\t\v" (space, form-feed, newline,
-     carriage return, horizontal tab and vertical tab).
+     STRING specifies a set of characters which define an "empty" field.
+     Default is " \f\n\r\t\v" (space, form-feed, newline, carriage
+     return, horizontal tab and vertical tab).
 'output-file FILE'
      Output is written to FILE instead of the default output (standard
      output or given by '-o, --output').  If - is given the output is
@@ -773,11 +774,11 @@ Output options:
      group name has changed in the same level or if a higher level
      record is found.
 'element_header PICTURE'
-     If a record has a level and a element name defined, PICTURE is
-     printed before the records contents.
+     If a record has a level and an element name defined, PICTURE is
+     printed before the record's contents.
 'element_trailer PICTURE'
-     If a record has a level and a element name defined, PICTURE is
-     printed after the records contents or after the following lower
+     If a record has a level and an element name defined, PICTURE is
+     printed after the record's contents or after the following lower
      level records.
 'hex-caps yes|no'
      Print hexadecimal numbers in capital letters.  Default is no.
@@ -850,14 +851,14 @@ the command and the output is printed as field contents.
    The filter notation:
      filter NAME COMMAND
 
-   NAME is referred in field definition.  COMMAND is the shell command
-to be executed.
+   NAME is referenced in the field definition.  COMMAND is the shell
+command to be executed.
 
 Anonymization
 -------------
 
-Keyword 'anonymize' defines a set of fields which will be anonymized by
-using command line option '-A,--anonymize' is given.  Ffe uses
+Keyword 'anonymize' defines a set of fields that will be anonymized when
+the command line option '-A,--anonymize' is given.  'ffe' uses
 non-reversible anonymization methods and preserves the original field
 length.
 
@@ -869,15 +870,14 @@ length.
    The anonymization will be done if command line option
 '-A,--anonymize' is given with NAME.  Anonymize options:
 'method FIELD METHOD START LENGTH PARAMETER'
-     All fields named as FIELD in the current structure will be
-     anonymized using method METHOD.  As default the whole field is
-     anonymized.  Some parts of the field can be left non-anonymized
-     using START and LENGTH.  START is the byte position where the
-     anonymization starts, first byte is number 1.  If START is negative
-     the anonymization starts from the end of the field.  If LENGTH is
-     given then LENGTH number of bytes is anonymized after start
-     position, default value 0 means the rest of the field.  Only FIELD
-     and METHOD are mandatory.
+     All fields named FIELD in the current structure will be anonymized
+     using method METHOD.  As default the whole field is anonymized.
+     Some parts of the field can be left non-anonymized using START and
+     LENGTH.  START is the byte position where the anonymization starts,
+     first byte is number 1.  If START is negative the anonymization
+     starts from the end of the field.  If LENGTH is given then LENGTH
+     number of bytes is anonymized after start position, default value 0
+     means the rest of the field.  Only FIELD and METHOD are mandatory.
 
      Values for METHOD:
      'MASK'
@@ -889,10 +889,10 @@ length.
      'HASH'
      'NHASH'
           Field will be filled with data from hash calculated from the
-          original field.  This method yields always the same result
-          with same input.  The hash length in bytes can be given with
-          PARAMETER.  Default hash length is 16, valid values for hash
-          length are 16, 32 and 64.
+          original field.  This method always yields the same result
+          with the same input.  The hash length in bytes can be given
+          with PARAMETER.  Default hash length is 16, valid values for
+          hash length are 16, 32 and 64.
      Methods RANDOM and HASH use characters '0-9,A-Z,a-z' and space for
      text fields.  Methods NRANDOM and NHASH use only characters '0-9'.
      For binary fields all byte values are used.  BCD coded fields are
@@ -927,10 +927,10 @@ variables:
 Input Preprocessor
 ------------------
 
-It is possible to define an input preprosessor for 'ffe'.  An input
+It is possible to define an input preprocessor for 'ffe'.  An input
 preprocessor is simply an executable program which writes the contents
 of the input file to standard output which will be read by 'ffe'.  If
-the input preprosessor does not write any characters on its standard
+the input preprocessor does not write any characters on its standard
 output, then 'ffe' uses the original file.
 
    To set up an input preprocessor, set the 'FFEOPEN' environment
@@ -942,11 +942,11 @@ command is invoked.
    The input preprocessor is not used if 'ffe' is reading standard
 input.
 
-   Convenient way is to use 'lesspipe' (or 'lesspipe.sh'), which is
+   A convenient way is to use 'lesspipe' (or 'lesspipe.sh'), which is
 available in many UNIX-systems, for example
      export FFEOPEN="/usr/bin/lesspipe %s"
 
-   Using the example above is it possible to give a zipped input file to
+   Using the example above it is possible to give a zipped input file to
 'ffe', then the input processor will unzip the file before it is
 processed by 'ffe'.
 
@@ -968,11 +968,11 @@ input data and tries to match the structure definitions from
 configuration file to input stream.  If all lines match one and only one
 structure, the structure is used for reading the input file.
 
-Guessing uses following execution cycle:
+Guessing uses the following execution cycle:
 
-  1. A input line or a binary block is read
+  1. An input line or a binary block is read
   2. All record 'id''s are compared to the input data, if all 'id''s of
-     a record match the input date and the records line length matches
+     a record match the input data and the record's line length matches
      the total length (or total count for separated structure) of the
      fields, the record is considered to match the input line.  If there
      are no 'id''s, only the line length or field count is checked.  In
@@ -1066,8 +1066,8 @@ Same file as above, but now separated by comma.
      $
 
 Structure for reading file above.  Note that the field lengths are not
-needed in separated format.  Length is need if the separated data is to
-be printed in fixed length format.
+needed in separated format.  Length is needed if the separated data is
+to be printed in fixed length format.
 
      structure personel_sep {
          type separated ,
@@ -1915,13 +1915,18 @@ problems.
 Tag Table:
 Node: Top897
 Node: Overview1958
-Node: Samples2614
+Node: Samples2612
 Node: Invoking ffe4103
 Node: Invocation4690
-Node: Configuration8911
-Node: Guessing34366
-Node: Limits35966
-Node: ffe configuration36374
-Node: Problems58134
+Node: Configuration8928
+Node: Guessing34399
+Node: Limits36005
+Node: ffe configuration36413
+Node: Problems58175
 
 End Tag Table
+
+
+Local Variables:
+coding: utf-8
+End:

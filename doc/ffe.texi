@@ -71,20 +71,20 @@ into another language, under the above conditions for modified versions.
 @cindex greetings
 @cindex overview
 
-The @command{ffe} is a program to extract fields from text and binary flat files and to print them in different
+@command{ffe} is a program to extract fields from text and binary flat files and to print them in different
 formats. The input file structure and printing definitions are specified in a configuration file, which
 is always required. Default configuration file is @file{~/.fferc} (@file{ffe.rc} in windows).
 
 @command{ffe} is a command line tool developed for GNU/Linux and UNIX systems. @command{ffe} can read from
 standard input and write to standard output, so it can be used as a part of a pipeline.
 
-There is also binary distribution for windows.
+There is also a binary distribution for Windows.
 
 @node Samples, Invoking ffe, Overview, Top
 @chapter Samples using @command{ffe}
 @cindex sample
 
-One example of using @command{ffe} for printing personnel information in XML format from fixed length flat file:
+One example of using @command{ffe} for printing personnel information in XML format from a fixed-length flat file:
 
 @example
 $ cat personnel
@@ -228,12 +228,12 @@ Print only those records which don't match the expression.
 @item -l
 @itemx --loose
 Normally @command{ffe} stops when it encounters an input line or binary block which doesn't match any of
-the records in selected structure. Defining this option causes @command{ffe} continue despite the error.
+the records in selected structure. Defining this option causes @command{ffe} to continue despite the error.
 Note that invalid lines are reported only for text input. In case of binary input next valid block is silently searched.
 
 @item -r
 @itemx --replace=@var{field}=@var{value}
-Replace @var{field}s contents with @var{value} in output. @var{value} can contain same directives as output option @code{data}.
+Replace @var{field}'s contents with @var{value} in output. @var{value} can contain same directives as output option @code{data}.
 
 @item -d
 @itemx --debug
@@ -241,7 +241,7 @@ All invalid input lines are written to @file{ffe_error_<pid>.log}, where @file{<
 
 @item -I
 @itemx --info
-Show structure information in the configuration file and exit successfully. For every structure following information in shown:
+Show structure information in the configuration file and exit successfully. For every structure the following information is shown:
 @*
 Structures: Name, type and maximum record length. 
 @*
@@ -269,7 +269,7 @@ the record is printed. Several expressions can be given and at least one must ev
 order to print a record. If option @option{-a} is given all expressions must evaluate to true.
 
 If @var{value} starts with string @code{file:} then the rest of @var{value} is considered as a file name.
-Every line in file is used as @var{value} in comparison. Comparison evaluates true if one or more values matches, so this makes possible use several different values in comparison. @strong{Note}: The file size is limited by available memory because the file contents is loaded to memory. 
+Every line in file is used as @var{value} in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. @strong{Note}: The file size is limited by available memory because the file contents is loaded to memory. 
 
 When comparing binary fields the @var{value} must have the representation which can be shown using the @code{%d} output directive. Note that the printing option @var{hex-caps} takes effect in comparison.
 
@@ -395,13 +395,13 @@ Non escaped quotation marks are not preserved in output.
 @item header first|all|no
 Controls the occurrence of the header line. Default is no. If set as @emph{first} or @emph{all}, the first line
 of the first input file is considered as header line containing the names of  the  fields. @emph{first}
-means  that  only  the  first  file  has  a header, @emph{all} means means that all files have a header,
+means  that  only  the  first  file  has  a header, @emph{all} means that all files have a header,
 although the names are still taken from the header of the first file. Header line is handled
-according the record definition, meaning that the name positions, separators etc. are the same as
+according to the record definition, meaning that the name positions, separators etc. are the same as
 for the fields. Binary files cannot have a header.
 
 @item output @var{name}|no|raw
-All records belonging to this structure are printed according output format name.
+All records belonging to this structure are printed according to output format name.
 Default is to use output named as @samp{default}. @samp{no} prints nothing and @samp{raw} prints only the original data.
 
 @item record @var{name} @{@i{options} @dots{}@}
@@ -430,19 +430,19 @@ A record can contain following options:
 @itemx rid @var{position} @var{regexp}
 Identifies a record in the input file. Records are identified by the @var{string} or by the regular expression @var{regexp} in input record position
 @var{position}. For fixed length and binary input the position is the byte position of input record and for
-separated input the @var{position} is the @var{position}'th field of the input record. Positions starts always from one.
+separated input the @var{position} is the @var{position}'th field of the input record. Positions always start from one.
 
 A record definition can contain several id's, then all id's must match the input line 
 (@code{id}'s are @emph{and-ed}).
 
-Non printable characters can be escaped as @samp{\xnn}, where @samp{nn} is characters hexadecimal value.
+Non printable characters can be escaped as @samp{\xnn}, where @samp{nn} is the character's hexadecimal value.
 
 @item field @var{name}|FILLER|* [@var{length}]|* [@var{lookup}]|* [@var{output}]|* [@var{filter}]|* [@var{conversion}]
 Defines a field in a text input structure.  @var{length} is mandatory for fixed length input structure.
 
 The last field of a fixed length input structure can have a @emph{*} in place of @var{length}. That means that the last field
 has no exact length specified and it gets the remainder of the input line after all other fields. This allows a
-fixed record to have arbitrary long last field.
+fixed record to have an arbitrarily long last field.
 
 Length is also used for printing the fields in fixed length format (directive @code{%D} in output definitions).
 
@@ -569,13 +569,13 @@ Input record length or field count can be the same or longer as defined for the 
 @var{record_length} and @var{variable_length_field} are the names of two fields in the record and @var{adjust} is a signed integer.
 Record length is read from field @var{record_length}. @var{record_length} is assumed to be an integer type for binary structures or contain only decimal numbers in fixed length structure. 
 @var{record_length} is assumed to contain the total length of the record. 
-@var{variable_length_field} is the field having variable length. The length of @var{variable_length_field} is calculated by subtracting the total length of the all other fields from the length read from @var{record_length}.
+@var{variable_length_field} is the field having variable length. The length of @var{variable_length_field} is calculated by subtracting the total length of all other fields from the length read from @var{record_length}.
 @*
-The length given by keyword @var{field} for @var{variable_length_field} is ignored. After calculating the length it is adjusted by @var{adjust}. @var{adjust} can be used in cases where the length read from @var{variable_length_field} does not contain the total length of the record.  variable-length can be used with binary or fixed lengths structures only.
+The length given by keyword @var{field} for @var{variable_length_field} is ignored. After calculating the length it is adjusted by @var{adjust}. @var{adjust} can be used in cases where the length read from @var{variable_length_field} does not contain the total length of the record.  variable-length can be used with binary or fixed-length structures only.
 @end table
 
 @subheading Output
-Keyword @code{output} specifies a output format for formatting the input data for output. Formatting
+Keyword @code{output} specifies an output format for formatting the input data for output. Formatting
 is controlled using options and printf style directives. An output definition is independent
 from structure, so one output format can be used with different input file formats.
 
@@ -651,13 +651,13 @@ Output options:
 @var{picture} is printed once after file contents.
 @item header @var{picture}
 If given, then the header line describing the field names is printed before records.
-Every field name is printed according the @var{picture} using the same separator and field length as
+Every field name is printed according to the @var{picture} using the same separator and field length as
 given for the fields. Picture can contain only @code{%n} directive.
 @item data @var{picture}
-Field contents is printed according @var{picture}.
+Field contents is printed according to @var{picture}.
 @item lookup @var{picture}
 If current field is related to lookup table, then this @var{picture} is used instead of picture from @code{data}.
-This makes possible to use different picture when the field is related to a lookup table. Default is to use the picture from @code{data}.
+This makes it possible to use a different picture when the field is related to a lookup table. Default is to use the picture from @code{data}.
 @item separator @var{string}
 All fields are terminated by @var{string}, except the last field of the record.
 Default is not to print separator.
@@ -667,26 +667,26 @@ Default is not to print separator.
 @var{picture} is printed after the record content. Default is newline.
 @item justify left|right|@var{char}
 The output from the @code{data} option is left or right justified. 
-@var{char} justifies output according the first occurrence of @var{char}
+@var{char} justifies output according to the first occurrence of @var{char}
 in the data picture. Default is left.
 @item indent @var{string}
-Record contents is intended by @var{string}. 
-Field contents is intended by two times the string. Default is not to indent.
+Record contents is indented by @var{string}. 
+Field contents is indented by two times the string. Default is not to indent.
 If file contents is printed in hierarchical form (keyword @code{level} in record definition) then
-contents is indented according the level of a record.
+contents is indented according to the level of a record.
 @item field-list @var{name1},@var{name2},@dots{}
 Only fields and constants named as @var{name1},@var{name2},@dots{} are printed, same effect as has option @option{-f}. 
 Default is print all fields and no constants. Fields and constants are also printed in the same order as they are listed.
 @item no-data-print yes|no
-If @code{field-list} is given and and this is set as no and none of the fields in @code{field-list}
-does not belong to the current record, then the @code{record_header} and @code{record_trailer} are not printed.
+If @code{field-list} is given and this is set to no, and none of the fields in @code{field-list}
+belong to the current record, then the @code{record_header} and @code{record_trailer} are not printed.
 Default is yes.
 @item field-empty-print yes|no
 When set as no, nothing is printed for the fields which consist entirely of characters from @code{empty-chars}. 
 If none of the fields of a record are printed, then the printing of @code{record_trailer} is also suppressed. 
 Default is yes.
 @item empty-chars @var{string}
-@var{string} specifies a set of characters which consist an "empty" field. Default is
+@var{string} specifies a set of characters which define an "empty" field. Default is
 @w{" \f\n\r\t\v"} (space, form-feed, newline, carriage return, horizontal tab and vertical tab).
 @item output-file @var{file}
 Output is written to @var{file} instead of the default output (standard output or given by @option{-o, --output}). 
@@ -700,9 +700,9 @@ If a record has a level and a group name defined,
 @var{picture} is printed after the records in lower levels are printed or if the group name has changed in the 
 same level or if a higher level record is found.
 @item element_header @var{picture} 
-If a record has a level and a element name defined, @var{picture} is printed before the records contents.
+If a record has a level and an element name defined, @var{picture} is printed before the record's contents.
 @item element_trailer @var{picture} 
-If a record has a level and a element name defined, @var{picture} is printed after the records contents or after 
+If a record has a level and an element name defined, @var{picture} is printed after the record's contents or after 
 the following lower level records.
 @item hex-caps yes|no
 Print hexadecimal numbers in capital letters. Default is no.
@@ -771,11 +771,11 @@ The filter notation:
 filter @var{name} @var{command}
 @end example
 
-@var{name} is referred in field definition. @var{command} is the shell command to be executed.
+@var{name} is referenced in the field definition. @var{command} is the shell command to be executed.
 
 @subheading Anonymization
-Keyword @code{anonymize} defines a set of fields which will be anonymized by using command line option @option{-A,--anonymize}
-is given. Ffe uses non-reversible anonymization methods and preserves the original field length.
+Keyword @code{anonymize} defines a set of fields that will be anonymized when the command line option @option{-A,--anonymize}
+is given. @command{ffe} uses non-reversible anonymization methods and preserves the original field length.
 
 Notation:
 @*
@@ -790,7 +790,7 @@ The anonymization will be done if command line option @option{-A,--anonymize} is
 Anonymize options:
 @table @code
 @item method @var{field} @var{method} @var{start} @var{length} @var{parameter}
-All fields named as @var{field} in the current structure will be anonymized using method @var{method}.
+All fields named @var{field} in the current structure will be anonymized using method @var{method}.
 As default the whole field is anonymized. Some parts of the field can be left non-anonymized using
 @var{start} and @var{length}. @var{start} is the byte position where the anonymization starts, first byte is number 1.
 If @var{start} is negative the anonymization starts from the end of the field.
@@ -808,7 +808,7 @@ Field will be filled with randomly selected bytes.
 @item HASH
 @itemx NHASH
 Field will be filled with data from hash calculated from the original field. 
-This method yields always the same result with same input. The hash length in bytes can be given with @var{parameter}.
+This method always yields the same result with the same input. The hash length in bytes can be given with @var{parameter}.
 Default hash length is 16, valid values for hash length are 16, 32 and 64.
 @end table
 Methods RANDOM and HASH use characters @code{0-9,A-Z,a-z} and space for text fields. Methods NRANDOM and NHASH use only characters @code{0-9}. 
@@ -842,8 +842,8 @@ A space-separated list of all input files.
 If variable is already set it will not be replaced.
 
 @subheading Input Preprocessor
-It is possible to define an input preprosessor for @command{ffe}. An input preprocessor is simply an executable program
-which writes the contents of the input file to standard output which will be read by @command{ffe}. If the input preprosessor
+It is possible to define an input preprocessor for @command{ffe}. An input preprocessor is simply an executable program
+which writes the contents of the input file to standard output which will be read by @command{ffe}. If the input preprocessor
 does not write any characters on its standard output, then @command{ffe} uses the original file.
 
 To set up an input preprocessor, set the @code{FFEOPEN} environment variable to a command line which will invoke your input preprocessor.
@@ -852,13 +852,13 @@ which will be replaced by the input filename when the input preprocessor command
 
 The input preprocessor is not used if @command{ffe} is reading standard input.
 
-Convenient way is to use @command{lesspipe} (or @command{lesspipe.sh}), which is available in many UNIX-systems, for example
+A convenient way is to use @command{lesspipe} (or @command{lesspipe.sh}), which is available in many UNIX-systems, for example
 @*
 @example
 export FFEOPEN="/usr/bin/lesspipe %s"
 @end example
 
-Using the example above is it possible to give a zipped input file to @command{ffe}, then the input processor will unzip the
+Using the example above it is possible to give a zipped input file to @command{ffe}, then the input processor will unzip the
 file before it is processed by @command{ffe}.
 
 @node Guessing,Limits,Configuration,Invoking ffe
@@ -874,15 +874,15 @@ from configuration file to input stream. If all lines match one and only one str
 for reading the input file.
 
 @noindent
-Guessing uses following execution cycle:
+Guessing uses the following execution cycle:
 
 @enumerate
 @item 
-A input line or a binary block is read
+An input line or a binary block is read
 @item
 All record @code{id}'s are compared to the input data, if all @code{id}'s of a record match 
-the input date and the
-records line length matches the total length (or total count for separated structure) of the fields,
+the input data and the
+record's line length matches the total length (or total count for separated structure) of the fields,
 the record is considered to match the input line. If there are no @code{id}'s, 
 only the line length or field count is checked. In case of binary data only  @code{id}'s are used in matching.
 @item
@@ -968,7 +968,7 @@ $
 
 @noindent
 Structure for reading file above. Note that the field lengths are not needed in separated format. Length
-is need if the separated data is to be printed in fixed length format.
+is needed if the separated data is to be printed in fixed length format.
 
 @example
 structure personel_sep @{
