@@ -30,6 +30,9 @@
 #ifdef HAVE_PRINTF_H
 #include <printf.h>
 #endif
+#ifdef HAVE_WORKING_FORK
+#include <sys/wait.h>
+#endif
 
 
 #ifdef PACKAGE
@@ -1355,6 +1358,7 @@ int execute_pipe(uint8_t *input,int input_length,struct pipe *p)
           fclose(wfd);
 	      ret = (int) fread(pipe_output,1,PIPE_OUTPUT_LEN,rfd);
           fclose(rfd);
+          waitpid(pid, NULL, 0);
           if(ret && pipe_output[ret - 1] == '\n')  pipe_output[ret - 1] = '\000';    // remove last linefeed
        } else
        {
