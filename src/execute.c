@@ -1225,6 +1225,7 @@ size_t update_field_positions(char *type,uint8_t quote,struct record *r,int len,
                 if (type[0] == BINARY) retval = var_record_length;
                 cur_pos = 0;
                 var_field_passed = 0;
+                f = r->f;
                 while(f != NULL)
                 { 
                     if(var_field_passed && f->const_data == NULL)
