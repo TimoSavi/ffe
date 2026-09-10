@@ -1719,13 +1719,13 @@ print_separated_field(uint8_t format,uint8_t quote,uint8_t separator,struct fiel
                     {
                         if(inside_quote)
                         {
-                            if(format == 't' && isblank(write_pos[-1]))
+                            if(format == 't' && write_pos > start && isblank(write_pos[-1]))
                             {
                                 write_pos--;     
                                 while(write_pos > start && isblank(*write_pos)) write_pos--;
                                 write_pos++;
                             }
-                            if(format == 'D' || format == 'C') while(write_pos - start == f->length) writec(' ');
+                            if(format == 'D' || format == 'C') while(write_pos - start < f->length) writec(' ');
                             return;
                         }
                     }
@@ -1745,7 +1745,7 @@ print_separated_field(uint8_t format,uint8_t quote,uint8_t separator,struct fiel
 
 
                 }            
-                if(format == 't' && isspace(write_pos[-1]))
+                if(format == 't' && write_pos > start && isspace(write_pos[-1]))
                 {
                     write_pos--;     
                     while(write_pos > start && isspace(*write_pos)) write_pos--;
