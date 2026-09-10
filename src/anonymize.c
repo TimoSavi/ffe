@@ -101,18 +101,34 @@ static int get_normalized_field(struct field *f,char *type,uint8_t quote,int len
            if(copy_length)
            {
 #ifdef WIN32
-               while(i < copy_length && data[i] != '\n' && data[i] != '\r' && data[i]) nbuffer[i] = data[i++];
+                while(i < copy_length && data[i] != '\n' && data[i] != '\r' && data[i])
+                {
+                    nbuffer[i] = data[i];
+                    i++;
+                }
 #else
-               while(i < copy_length && data[i] != '\n' && data[i]) nbuffer[i] = data[i++];
+                while(i < copy_length && data[i] != '\n' && data[i])
+                {
+                    nbuffer[i] = data[i];
+                    i++;
+                }
 #endif
-           } else
-           {
+            } else
+            {
 #ifdef WIN32
-               while(data[i] != '\n' && data[i] != '\r' && data[i]) nbuffer[i] = data[i++];
+                while(data[i] != '\n' && data[i] != '\r' && data[i])
+                {
+                    nbuffer[i] = data[i];
+                    i++;
+                }
 #else
-               while(data[i] != '\n' && data[i]) nbuffer[i] = data[i++];
+                while(data[i] != '\n' && data[i])
+                {
+                    nbuffer[i] = data[i];
+                    i++;
+                }
 #endif
-           }
+            }
            copy_length = i;
            break;
        case SEPARATED:
