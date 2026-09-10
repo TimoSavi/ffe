@@ -293,11 +293,10 @@ static void write_scrambled_field(struct field *f,char *type,uint8_t quote,uint8
 
 static void scramble_MASK(uint8_t *scramble,int length,uint8_t mask)
 {
-    if(length < 0) return;
-    do
+    if(length > 0)
     {
-         scramble[--length] = mask;
-    } while (length >= 0);
+        memset(scramble, mask, length);
+    }
 }
 
 static void scramble_HASH(int ftype,int hash_length,unsigned char *hash,int scramble_length,uint8_t *scramble,int num_chars,char *chars)
