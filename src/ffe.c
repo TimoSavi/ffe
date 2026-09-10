@@ -756,9 +756,12 @@ read_expression_file(struct expr_list **list, char *file)
             ccount = -1;
         }
 #endif
-        if (ccount > 1)
+        while(ccount > 0 && (line[ccount - 1] == '\n' || line[ccount - 1] == '\r'))
         {
-            line[ccount - 1] = 0;
+            line[--ccount] = 0;
+        }
+        if (ccount > 0)
+        {
             add_expression_to_list(list,line);
         }
     }

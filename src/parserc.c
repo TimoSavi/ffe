@@ -888,12 +888,9 @@ read_lookup_from_file(struct lookup_data **data,char *file,char separator)
 #endif
         if(line_len > 0)
         {
-            switch(line[line_len - 1])  // remove newline
+            while(line_len > 0 && (line[line_len - 1] == '\n' || line[line_len - 1] == '\r'))
             {
-                case '\n':
-                case '\r':
-                    line[line_len - 1] = 0;
-                    break;
+                line[--line_len] = 0;
             }
             
             p = line;
