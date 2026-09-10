@@ -504,7 +504,7 @@ get_field_count(uint8_t quote, uint8_t *type, uint8_t *line)
     if(type[0] != SEPARATED) return 0;
 
 #ifdef WIN32
-    if (*p != '\n' || *p != '\r') fields++; /* at least one */
+    if (*p != '\n' && *p != '\r') fields++; /* at least one */
 #else
     if (*p != '\n') fields++; /* at least one */
 #endif
