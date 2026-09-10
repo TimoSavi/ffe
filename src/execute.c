@@ -225,7 +225,10 @@ open_input_stream(char *file,char type)
     if(ffe_open != NULL && ffe_open[0] != '\000')                // use preprocessor
     {
 #if defined(HAVE_WORKING_FORK) && defined(HAVE_DUP2) && defined(HAVE_PIPE)
-       sprintf(command,ffe_open,file);
+       if(snprintf(command,sizeof(command),ffe_open,file) >= sizeof(command))
+       {
+           panic("Preprocessor command is too long",file,NULL);
+       }
        if (pipe(fds) != 0) panic("Cannot create pipe",strerror(errno),NULL);
        pid = fork();
        if(pid == (pid_t) 0) /* Child */
