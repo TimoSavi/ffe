@@ -291,16 +291,16 @@ hash(char *str,size_t len)
 
     if(len > 0)
     {
-        while ((c = *str++) != 0 && len > 0)
+        while ((c = (unsigned char)*str++) != 0 && len > 0)
         {
-            h = ((h << 5) + h) + c;
+            h = ((h << 5) + h) + tolower(c);
             len--;
         }
     }else
     {
-        while ((c = *str++) != 0)
+        while ((c = (unsigned char)*str++) != 0)
         {
-            h = ((h << 5) + h) + c;
+            h = ((h << 5) + h) + tolower(c);
         }
     }
     return (size_t) (h % MAX_EXPR_HASH);
