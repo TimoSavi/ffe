@@ -25,7 +25,7 @@
 .\" .br        insert line break
 .\" .sp <n>    insert n+1 empty lines
 .\" for manpage-specific macros, see man(7)
-.TH "FFE" "1" "2011-04-06" "Timo Savinen" ""
+.TH "FFE" "1" "2026-09-10" "Timo Savinen" "User Commands"
 .SH "NAME"
 ffe \- flat file extractor
 .SH "SYNOPSIS"
@@ -57,6 +57,9 @@ Print only those records for which the \fIEXPRESSION\fR evaluates to true.
 .TP 
 .BR  \-a ", " \-\-and
 Expressions are combined with logical and, default is logical or.
+.TP 
+.BR  \-A ", " \-\-anonymize=\fINAME\fP
+Anonymize input fields using anonymization \fINAME\fP.
 .TP 
 .BR  \-X ", " \-\-casecmp
 Expressions are evaluated case insensitive.
@@ -184,20 +187,24 @@ A record definition can contain several \fBid\fR's, then all \fBid\fR'd must mat
 
 In a multi\-record binary structure every record must have at least one \fBid\fR.
 .TP 
-\fBfield\fR \fIname\fR|\fBFILLER\fR|\fB*\fR [\fIlength\fR]|\fB*\fR [\fIlookup\fR]|\fB*\fR [\fIoutput\fR]
+\fBfield\fR \fIname\fR|\fBFILLER\fR|\fB*\fR [\fIlength\fR]|\fB*\fR [\fIlookup\fR]|\fB*\fR [\fIoutput\fR]|\fB*\fR [\fIfilter\fR]|\fB*\fR [\fIconversion\fR]
 Specifies one field in a text input structure. \fIlength\fR is mandatory for fixed length input structure except for the last field. If the last field of a fixed length input structure has a \fB*\fR in place of \fIlength\fR then the last field can have arbitrary length.
 
 Length is also used for printing fields in fixed length format using the \fB%D\fR or \fB%C\fR directive. The order of fields in configuration file is essential, it specifies the field order in a record.
 
-If '*' is given instead of the name,  then the 'name' will be the ordinal number of the field, or if the 'header' option has value 'first' or 'all', then the name of the field will be taken from the header line (first line of the input).
+If '*' is given instead of the name, then the 'name' will be the ordinal number of the field, or if the 'header' option has value 'first' or 'all', then the name of the field will be taken from the header line (first line of the input).
 
-If \fIlookup\fR is given then the field's contents is used to  make a lookup in lookup table \fIlookup\fR. If length is not needed (separated format) but lookup is needed, use asterisk (*) in place of length definition.
+If \fIlookup\fR is given then the field's contents is used to make a lookup in lookup table \fIlookup\fR. If length is not needed (separated format) but lookup is needed, use asterisk (*) in place of length definition.
 
 If \fIoutput\fR is given field is printed using output \fIoutput\fR. Use asterisk in place of lookup if lookup is not needed.
 
+If \fIfilter\fR is given, the raw contents of the field is filtered through a program defined by \fBfilter\fR \fIname\fR and the output of the program is printed as field contents. Use asterisk in place of output if output is not needed.
+
+If \fIconversion\fR is given, the field contents is formatted using a C \fBprintf\fR(3)-style conversion specification (e.g. \fB%08d\fR, \fB%.2f\fR). Use asterisk in place of filter if filter is not needed.
+
 Naming the field as FILLER causes field not to be printed in output.
 .TP 
-\fBfield\fR \fIname\fR|\fBFILLER\fR|\fB*\fR [\fIlength\fR]|\fItype\fR [\fIlookup\fR]|\fB*\fR [\fIoutput\fR]
+\fBfield\fR \fIname\fR|\fBFILLER\fR|\fB*\fR \fIlength\fR|\fItype\fR [\fIlookup\fR]|\fB*\fR [\fIoutput\fR]|\fB*\fR [\fIfilter\fR]|\fB*\fR [\fIconversion\fR]
 Specifies one field in a binary input structure. All other features are same as for the text structure except the \fItype\fR parameter. 
 \fItype\fR specifies field data type and length and can have the following values:
 
@@ -327,6 +334,9 @@ Input record length and field count must match the record definition in order to
 .IP 
 \fBminimum\fR
 Input record length and field count can be the same or longer as defined for the record. The rest of the input line is ignored. 
+.TP 
+\fBvariable\-length\fR \fIrecord_length\fR \fIvariable_length_field\fR \fIadjust\fR
+\fIrecord_length\fR and \fIvariable_length_field\fR are names of two fields in the record and \fIadjust\fR is a signed integer. Record length is read from field \fIrecord_length\fR. \fIvariable_length_field\fR is the field having variable length; its length is calculated by subtracting the total length of all other fields from the length read from \fIrecord_length\fR, and then adjusting by \fIadjust\fR. Can be used with binary or fixed\-length structures only.
 
 .SS Output definitions
 .PP 
@@ -496,6 +506,40 @@ Constants are specified as
 .TP 
 \fBconst\fR \fIname\fR \fIvalue\fR
 when the \fIname\fR appears in a field list, \fIvalue\fR will be printed for every record as the \fIname\fR were one of the input fields.
+
+.SS Filter definitions
+Keyword \fBfilter\fR defines a command that can be used to format field raw contents. The command must read standard input and write to standard output without blocking. Field raw contents is filtered through the command and the output of the command is printed as field contents.
+.TP 
+\fBfilter\fR \fIname\fR \fIcommand\fR
+Defines a filter named \fIname\fR which executes shell command \fIcommand\fR.
+
+.SS Anonymization definitions
+Keyword \fBanonymize\fR defines a set of field anonymization rules that will be applied when the command line option \fB\-A\fR (\fB\-\-anonymize\fR) is given. \fBffe\fR uses non\-reversible anonymization methods and preserves the original field length.
+.TP 
+\fBanonymize\fR \fIname\fR {options...}
+Defines one anonymization set named \fIname\fR.
+
+.SS Anonymization options:
+.TP 
+\fBmethod\fR \fIfield\fR \fItype\fR [\fIstart\fR] [\fIlength\fR] [\fIkey\fR]
+Specifies the anonymization method for field \fIfield\fR. \fIstart\fR is the start position in the field (default 1, negative values count backwards from the end of the field). \fIlength\fR is the number of characters to anonymize (default 0, meaning all remaining characters).
+
+\fItype\fR specifies the anonymization algorithm:
+.IP 
+\fBMASK\fR
+Overwrites field characters with a fixed masking character specified in \fIkey\fR (default is '*').
+.IP 
+\fBRANDOM\fR
+Replaces field characters with random printable ASCII characters.
+.IP 
+\fBNRANDOM\fR
+Replaces field characters with random numeric digits ('0'\-'9').
+.IP 
+\fBHASH\fR
+Hashes field characters into reproducible printable ASCII characters using SHA-1/MD5 with an optional HMAC key \fIkey\fR (default key length is 16).
+.IP 
+\fBNHASH\fR
+Hashes field characters into reproducible numeric digits ('0'\-'9') using SHA-1/MD5 with an optional HMAC key \fIkey\fR (default key length is 16).
 
 .SS Input Preprocessor
 
