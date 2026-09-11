@@ -199,7 +199,7 @@ close_output_file()
 void
 set_input_file(char *name)
 {
-    register struct input_file *f = files;
+    struct input_file *f = files;
     
     if(files == NULL)
     {
@@ -228,7 +228,7 @@ open_input_stream(char *file,char type)
     if(ffe_open != NULL && ffe_open[0] != '\000')                // use preprocessor
     {
 #if defined(HAVE_WORKING_FORK) && defined(HAVE_DUP2) && defined(HAVE_PIPE)
-       if(snprintf(command,sizeof(command),ffe_open,file) >= sizeof(command))
+       if(snprintf(command,sizeof(command),ffe_open,file) >= (int) sizeof(command))
        {
            panic("Preprocessor command is too long",file,NULL);
        }
@@ -344,47 +344,12 @@ uc_fread(uint8_t *ptr, size_t size, size_t nmemb, FILE *stream)
     return ret;
 }
 
-/* read line from input stream. 
-   Check if ungetchar contains a valid char and write it to buffer and then read the rest
-*/
-static int 
-uc_fgets(uint8_t *s, int size, FILE *stream)
-{
-    int ret;
-    char *orig_s = s;
-
-    if(ungetchar != -1)  // there is peeked char in ungetchar, write it to buffer and read the rest
-    {
-        *s = (uint8_t) ungetchar;
-        ungetchar = -1;
-        if(*s == '\n')
-        {
-            s++;
-            *s = '\000';
-            return 1;
-        }
-        s++;
-        size--;
-    } 
-
-    if(fgets(s,size,stream) != NULL)
-    {
-        ret = strlen(orig_s);
-    } else
-    {
-        ret = -1;
-    }
-
-    return ret;
-}
-
-
 /* find next lineend and return line length
 */
 static int
 find_next_LF(uint8_t *start,int length)
 {
-    register uint8_t *p;
+    uint8_t *p;
 
     p = memchr(start,'\n',length);
       
@@ -428,7 +393,7 @@ read_input_line(int stype)
 
                 memmove(read_buffer_start,read_buffer+last_consumed,unused);
                 ccount = uc_fread(read_buffer_start+unused,1,READ_LINE_LEN - unused,input_fp);
-                if(ccount < READ_LINE_LEN - unused) eocf = 1;
+                if((size_t) ccount < READ_LINE_LEN - unused) eocf = 1;
                 read_buffer = read_buffer_start;
                 ccount += unused;
             } else
@@ -501,11 +466,11 @@ read_input_line(int stype)
 
 /* calculate field count from line containing separated fields */
 int
-get_field_count(uint8_t quote, uint8_t *type, uint8_t *line)
+get_field_count(uint8_t quote, char *type, uint8_t *line)
 {
     int inside_quote = 0;
     int fields = 0;
-    register uint8_t *p = line;
+    uint8_t *p = line;
 
     if(type[0] != SEPARATED) return 0;
 
@@ -549,7 +514,7 @@ get_field_count(uint8_t quote, uint8_t *type, uint8_t *line)
 uint8_t *
 get_fixed_field(int position, int length, int line_length,uint8_t *line)
 {
-    register uint8_t *t,*s;
+    uint8_t *t,*s;
 
     if(length >= field_buffer_size - 1) 
     {
@@ -575,10 +540,10 @@ get_fixed_field(int position, int length, int line_length,uint8_t *line)
 uint8_t *
 get_separated_field(int position, uint8_t quote,char *type, uint8_t *line)
 {
-    register uint8_t *p = line;
+    uint8_t *p = line;
     int fieldno = 1;
     int inside_quote = 0;
-    register int i = 0;
+    int i = 0;
 
 #ifdef WIN32
     while(*p != '\n' && *p != '\r' && fieldno <= position)
@@ -703,7 +668,7 @@ reset_guessing()
     int
 vote_record(uint8_t quote,char *type,int header,struct record *record,int length)
 {
-    register struct id *i = record->i;
+    struct id *i = record->i;
     int vote = 0,len;
     int ids = 0;
 
@@ -718,11 +683,11 @@ vote_record(uint8_t quote,char *type,int header,struct record *record,int length
                 {
                     uint8_t *field;
                     field = get_fixed_field(i->position,length - i->position + 1,length,read_buffer);
-                    if(length >= i->position && regexec(&i->reg,field,(size_t) 0, NULL, 0) == 0) vote++;
+                    if(length >= i->position && regexec(&i->reg,(const char *) field,(size_t) 0, NULL, 0) == 0) vote++;
                 } else
 #endif
                 {
-                    if(strncmp(i->key,&read_buffer[i->position -1],i->length) == 0) vote++;
+                    if(strncmp((const char *) i->key,(const char *) &read_buffer[i->position -1],i->length) == 0) vote++;
                 }
                 break;
             case SEPARATED:
@@ -734,11 +699,11 @@ vote_record(uint8_t quote,char *type,int header,struct record *record,int length
 #ifdef HAVE_REGEX
                     if(i->regexp)
                     {
-                        if(regexec(&i->reg,get_separated_field(i->position,quote,type,read_buffer),(size_t) 0, NULL, 0) == 0) vote++;
+                        if(regexec(&i->reg,(const char *) get_separated_field(i->position,quote,type,read_buffer),(size_t) 0, NULL, 0) == 0) vote++;
                     } else
 #endif
                     {
-                        if(strcmp(i->key,get_separated_field(i->position,quote,type,read_buffer)) == 0) vote++;
+                        if(strcmp((const char *) i->key,(const char *) get_separated_field(i->position,quote,type,read_buffer)) == 0) vote++;
                     }
                 }
                 break;
@@ -752,7 +717,7 @@ vote_record(uint8_t quote,char *type,int header,struct record *record,int length
                     flen = length - i->position + 1 < flen ? length - i->position + 1 : flen;
                     field = get_fixed_field(i->position,flen,length,read_buffer);
 
-                    if(length >= i->position && regexec(&i->reg,field,(size_t) 0, NULL, 0) == 0) vote++;
+                    if(length >= i->position && regexec(&i->reg,(const char *) field,(size_t) 0, NULL, 0) == 0) vote++;
                 } else
 #endif
                 {
@@ -972,9 +937,9 @@ writec(uint8_t c)
 
 /* write string to write buffer */
 inline void
-writes(uint8_t *string)
+writes(const void *string)
 {
-    register uint8_t *s = string;
+    const uint8_t *s = (const uint8_t *) string;
 
     if(s != NULL)
     {
@@ -1002,7 +967,7 @@ flush_write()
 void
 print_raw(int size, uint8_t *buffer,int stype)
 {
-    if(fwrite(buffer,1,size,default_output_fp) != size)
+    if(size > 0 && fwrite(buffer,1,(size_t) size,default_output_fp) != (size_t) size)
     {
         panic("Error writing to",default_output_file,NULL);
     }
@@ -1016,7 +981,7 @@ print_raw(int size, uint8_t *buffer,int stype)
 void
 print_text(struct structure *s, struct record *r,uint8_t *buffer)
 {
-    register uint8_t *text = buffer;
+    uint8_t *text = buffer;
     char num[64];
 
     if(text == NULL) return;
@@ -1091,6 +1056,8 @@ print_header(struct structure *s, struct record *r)
 {
     struct print_field *pf = r->pf;
 
+    (void) s;
+
     if(r->o == no_output || r->o == raw ||  r->o->header == NULL) return 1; /* no header for this run */
 
     if(pf == NULL) return 0;   /* no printable fields for this record */
@@ -1099,7 +1066,7 @@ print_header(struct structure *s, struct record *r)
 
     while(pf != NULL)
     {
-        char *text = r->o->header;
+        uint8_t *text = r->o->header;
         while(*text)
         {
             if(*text == '%' && text[1]) 
@@ -1167,9 +1134,9 @@ get_input_line(int *len,int stype)
  
 size_t update_field_positions(char *type,uint8_t quote,struct record *r,int len,uint8_t *buffer)
 {
-    register uint8_t *p = buffer;
+    uint8_t *p = buffer;
     uint8_t *field_start;
-    register int inside_quote = 0;
+    int inside_quote = 0;
     struct field *f = r->f;
     int var_record_length;
     int var_field_length = 0;
@@ -1192,7 +1159,7 @@ size_t update_field_positions(char *type,uint8_t quote,struct record *r,int len,
              break;
          }
          writec(0);  // end of string
-         sscanf(field_start,"%d",&var_record_length);
+         sscanf((char *) field_start,"%d",&var_record_length);
          var_record_length += r->var_length_adjust;
          if(var_record_length >= len) var_record_length = len - 1;
          var_field_length = var_record_length - r->length;
@@ -1219,7 +1186,8 @@ size_t update_field_positions(char *type,uint8_t quote,struct record *r,int len,
                     f = f->next;
                 }
             }
-        case BINARY:		   // no break here
+            /* fall through */
+        case BINARY:
             if(type[0] == BINARY) 
             {
                 current_file->lineno++;
@@ -1308,7 +1276,9 @@ size_t update_field_positions(char *type,uint8_t quote,struct record *r,int len,
 struct record *
 select_record(struct structure *s,int length,uint8_t *buffer)
 {
-    register struct record *r;
+    struct record *r;
+
+    (void) buffer;
 
     r = s->r;
 
@@ -1375,8 +1345,8 @@ return ret;
 void
 print_fixed_field(uint8_t format,struct field *f,uint8_t *buffer)
 {
-    register int i = 0;
-    register uint8_t *data;
+    int i = 0;
+    uint8_t *data;
     uint8_t *start = write_pos;
     int len = f->length;
 
@@ -1384,7 +1354,7 @@ print_fixed_field(uint8_t format,struct field *f,uint8_t *buffer)
 
     if(f->const_data != NULL)
     {
-        data = f->const_data;
+        data = (uint8_t *) f->const_data;
         if (format == 't') format = 'd';  // Dont't trim consts
     } else
     {
@@ -1468,10 +1438,10 @@ print_fixed_field(uint8_t format,struct field *f,uint8_t *buffer)
 void
 print_binary_field(uint8_t format,struct field *f,uint8_t *buffer)
 {
-    register uint8_t *p,*data_end;
+    uint8_t *p,*data_end;
     uint8_t *data,c;
     char *pf;
-    static uint8_t pb[2 * FIELD_SIZE];
+    static char pb[2 * FIELD_SIZE];
     
     if(!f->length && f->var_length) return;
     
@@ -1648,7 +1618,7 @@ print_binary_field(uint8_t format,struct field *f,uint8_t *buffer)
 void
 print_separated_field(uint8_t format,uint8_t quote,uint8_t separator,struct field *f,uint8_t *buffer)
 {
-    register uint8_t *p;
+    uint8_t *p;
     uint8_t *start;
     int inside_quote = 0;
 
@@ -1769,8 +1739,8 @@ print_separated_field(uint8_t format,uint8_t quote,uint8_t separator,struct fiel
 uint8_t *
 make_lookup(struct lookup *l,uint8_t *search)
 {
-    register uint8_t *k,*s;
-    int search_len = strlen(search);
+    uint8_t *k,*s;
+    int search_len = (int) strlen((const char *) search);
     uint8_t *ret_val = NULL;
     struct lookup_data *d;
 
@@ -1778,7 +1748,7 @@ make_lookup(struct lookup *l,uint8_t *search)
     {
         case EXACT:
 
-            d = l->data[hash(search,0)];
+            d = l->data[hash((char *) search,0)];
 
 	    while(d != NULL && ret_val == NULL)
 	    {
@@ -1796,7 +1766,7 @@ make_lookup(struct lookup *l,uint8_t *search)
 	case LONGEST:
             while(search_len && ret_val == NULL)
 	    {
-                d = l->data[hash(search,0)];
+                d = l->data[hash((char *) search,0)];
 
 	        while(d != NULL && ret_val == NULL)
 	        {
@@ -1835,7 +1805,7 @@ print_indent(uint8_t *buffer,int times)
 void
 make_conversion(struct format *f,uint8_t *start)
 {
-    static uint8_t conv_buffer[CONV_BUF_SIZE];
+    static char conv_buffer[CONV_BUF_SIZE];
 
     *write_pos = 0;
 
@@ -1848,25 +1818,25 @@ make_conversion(struct format *f,uint8_t *start)
         case PA_INT|PA_FLAG_SHORT:
         case PA_CHAR:
         case PA_WCHAR:
-            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atoi(start));
+            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atoi((char *) start));
             break;
         case PA_INT|PA_FLAG_LONG:
-            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atol(start));
+            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atol((char *) start));
             break;
         case PA_INT|PA_FLAG_LONG_LONG:
-            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atoll(start));
+            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atoll((char *) start));
             break;
         case PA_FLOAT:
         case PA_DOUBLE:
-            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atof(start));
+            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,atof((char *) start));
             break;
         case PA_DOUBLE|PA_FLAG_LONG_DOUBLE:
-            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,strtold(start,NULL));
+            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,strtold((char *) start,NULL));
             break;
         case PA_WSTRING:
         case PA_STRING:
         case PA_POINTER:
-            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,start);
+            snprintf(conv_buffer,CONV_BUF_SIZE,f->conversion,(char *) start);
             break;
         default:
             return;
@@ -1883,9 +1853,9 @@ make_conversion(struct format *f,uint8_t *start)
 int
 print_fields(struct structure *s, struct record *r,uint8_t *buffer)
 {
-    uint8_t num[64];
+    char num[64];
     int max_justify_len = 0;
-    register uint8_t *d;
+    uint8_t *d;
     uint8_t *f;
     int i;
     uint8_t justify = LEFT_JUSTIFY;
@@ -2017,14 +1987,14 @@ print_fields(struct structure *s, struct record *r,uint8_t *buffer)
                                 }
                             } else if(lookup_value ==  NULL)
                             {
-                                lookup_value = "";
+                                lookup_value = (uint8_t *) "";
                             }
 
                         writes(lookup_value);
 
                         if(*d == 'L')
                         {
-                            lookup_len = strlen(lookup_value);
+                            lookup_len = (int) strlen((const char *) lookup_value);
                             while(lookup_len++ < pf->f->length) writec(' ');
                         }
                         break;
@@ -2162,11 +2132,11 @@ print_fields(struct structure *s, struct record *r,uint8_t *buffer)
                     {
                         int i;
                         i = get_indent_depth(r->level->level);
-                        while(i--) fputs(indent,output_fp);
+                        while(i--) fputs((const char *) indent,output_fp);
                     } else
                     {
-                        fputs(indent,output_fp);
-                        fputs(indent,output_fp);
+                        fputs((const char *) indent,output_fp);
+                        fputs((const char *) indent,output_fp);
                     }
                 }
                 if((justify != LEFT_JUSTIFY && justify != RIGHT_JUSTIFY && max_justify_len) || justify == RIGHT_JUSTIFY)
@@ -2177,17 +2147,17 @@ print_fields(struct structure *s, struct record *r,uint8_t *buffer)
                         while(i > JUSTIFY_STRING - 1)
                         {
                             justify_string[JUSTIFY_STRING - 1] = (uint8_t) 0;
-                            fputs(justify_string,output_fp);
+                            fputs((const char *) justify_string,output_fp);
                             i -= JUSTIFY_STRING - 1;
                         }
                         justify_string[i] = (uint8_t) 0;
-                        fputs(justify_string,output_fp);
+                        fputs((const char *) justify_string,output_fp);
                         justify_string[i] = ' ';
                     }
                 }
-                fputs(pf->data,output_fp);
+                fputs((const char *) pf->data,output_fp);
             }
-            if(pf->next != NULL && separator != NULL) fputs(separator,output_fp);
+            if(pf->next != NULL && separator != NULL) fputs((const char *) separator,output_fp);
         }
         pf = pf->next;
     }
@@ -2295,6 +2265,9 @@ init_structure(struct structure *s,struct record *current_record,int length, uin
     struct expression *e;
     int list_errors = 0;
 
+    (void) current_record;
+    (void) length;
+
     r = s->r;
 
     while(r != NULL)
@@ -2303,7 +2276,7 @@ init_structure(struct structure *s,struct record *current_record,int length, uin
         while(f != NULL)
         {
             if(s->header && f->name == NULL) 
-                f->name = xstrdup(get_separated_field(f->position,s->quote,s->type,buffer));
+                f->name = xstrdup((char *) get_separated_field(f->position,s->quote,s->type,buffer));
 
             rep = replace;
             while(rep != NULL)
@@ -2387,7 +2360,7 @@ invalid_input(char *file, long int lineno,int strict,int length,int stype)
 static int
 hash_scan_expression(struct expr_list **list,char *value,int casecmp)
 {
-	register struct expr_list *l = list[hash(value,0)];
+	struct expr_list *l = list[hash(value,0)];
 
 	while(l != NULL)
 	{
@@ -2406,7 +2379,7 @@ hash_scan_expression(struct expr_list **list,char *value,int casecmp)
 static int
 hash_scan_expression_len(struct expr_list **list,char *value,int casecmp,size_t comp_len)
 {
-	register struct expr_list *l = list[hash(value,comp_len)];
+	struct expr_list *l = list[hash(value,comp_len)];
 
 	while(l != NULL)
 	{
@@ -2480,12 +2453,12 @@ scan_expression_list(struct expr_list *l,char *value,char op,int casecmp)
 static int
 full_scan_expression(struct expression *e,char *value,int casecmp)
 {
-    register int i = 0;
+    int i = 0;
 
 
     if(e->fast_entries)
     {
-        while(i < e->fast_entries)
+        while((size_t) i < e->fast_entries)
         {
             if(scan_expression_list(e->expr_hash[e->fast_expr_hash[i]],value,e->op,casecmp)) return 1;
             i++;
@@ -2557,7 +2530,7 @@ eval_expression(struct structure *s,struct record *r, int and,int invert, int ca
                     prev_retval = retval;
                     while(len >= e->exp_min_len && prev_retval == retval)
                     {
-                        retval += hash_scan_expression_len(e->expr_hash,write_buffer,casecmp,len);
+                        retval += hash_scan_expression_len(e->expr_hash,(char *) write_buffer,casecmp,len);
                         if(len == 0) break;
                         len--;
                     }
@@ -2565,13 +2538,13 @@ eval_expression(struct structure *s,struct record *r, int and,int invert, int ca
                 case OP_CONTAINS:
 		case OP_NOT_CONTAINS:
                 case OP_REQEXP:
-                    retval += full_scan_expression(e,write_buffer,casecmp);
+                    retval += full_scan_expression(e,(char *) write_buffer,casecmp);
                     break;
                 case OP_EQUAL:
-                    retval += hash_scan_expression(e->expr_hash,write_buffer,casecmp);
+                    retval += hash_scan_expression(e->expr_hash,(char *) write_buffer,casecmp);
                     break;
                 case OP_NOT_EQUAL:
-                    if(hash_scan_expression(e->expr_hash,write_buffer,casecmp) == 0) retval++;
+                    if(hash_scan_expression(e->expr_hash,(char *) write_buffer,casecmp) == 0) retval++;
                     break;
             } 
         }
@@ -2748,7 +2721,7 @@ execute(struct structure *s,int strict, int expression_and,int expression_invert
                         if(anon_field_count) anonymize_fields(s->type,s->quote,r,length,input_line);  // anonymize after exp. evaluation
                         if(r->o == raw)
                         {
-                            print_raw(s->type[0] == BINARY ? last_consumed : length,input_line,s->type[0]);
+                            print_raw(s->type[0] == BINARY ? (int) last_consumed : length,input_line,s->type[0]);
                         } else
                         {
                             select_output(r->o);

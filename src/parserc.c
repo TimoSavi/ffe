@@ -53,6 +53,12 @@ static FILE *child = NULL;      /* read from child */
 /* current line number */
 static int lineno = 0;
 
+static inline uint8_t *
+xustrdup(char *str)
+{
+    return (uint8_t *) xstrdup(str);
+}
+
 /* block chars */
 #define BLOCK_START '{'
 #define BLOCK_END   '}'
@@ -238,7 +244,7 @@ error_in_line()
 void
 trim(char *buf)
 {
-    register char *wpos=buf,*rpos=buf;
+    char *wpos=buf,*rpos=buf;
 
     while(isspace(*rpos)) rpos++;
 
@@ -444,10 +450,10 @@ int
 read_logical_line(char **buffer,size_t *bufsize)
 {
     static char last_eol_char = 0;      /* for what did previous read end */
-    register char *bp;
+    char *bp;
     int prev_char = 0,c;
     int inside_quote = 0;
-    register int i=0;
+    int i=0;
     int retval = 0;
 
     bp = *buffer;
@@ -536,7 +542,7 @@ read_logical_line(char **buffer,size_t *bufsize)
         
         prev_char = c;
                 
-        if(i >= *bufsize - 10) 
+        if((size_t) i >= *bufsize - 10) 
         {
             *bufsize *= 2;
             *buffer = xrealloc(*buffer,*bufsize);
@@ -565,7 +571,8 @@ read_logical_line(char **buffer,size_t *bufsize)
                     do
                     {
                         c = read_char();
-                    } while (c != '\n' && c != EOF);  /* no break !*/
+                    } while (c != '\n' && c != EOF);
+                    /* fall through */
                 case '\n':
                     if(c == '\n' && child == NULL) lineno++;
                     bp[i] = 0;
@@ -646,10 +653,10 @@ read_logical_line(char **buffer,size_t *bufsize)
 /* return the number of elements in array */
 int parse_option(char *buf)
 {
-    register char *rpos = buf;
+    char *rpos = buf;
     char *end = buf;
     char *param;
-    register char *p;
+    char *p;
     int i = 0,j;
     int valc = 0;
     int quoted;
@@ -860,11 +867,11 @@ void
 read_lookup_from_file(struct lookup_data **data,char *file,char separator)
 {
     FILE *fp;
-    register int line_len;
+    int line_len;
     size_t max_line_size = 1024;
     char *efile;
     char *line;
-    register char *p;
+    char *p;
     struct lookup_data *c_data;
 
     efile = expand_home(file);
@@ -876,14 +883,14 @@ read_lookup_from_file(struct lookup_data **data,char *file,char separator)
     do
     {
 #ifdef HAVE_GETLINE
-        line_len = getline(&line,&max_line_size,fp);
+        line_len = (int) getline(&line,&max_line_size,fp);
 #else
         if(fgets(line,max_line_size,fp) == NULL)
         {
             line_len = -1;
         } else
         {
-            line_len = strlen(line);
+            line_len = (int) strlen(line);
         }
 #endif
         if(line_len > 0)
@@ -914,8 +921,8 @@ read_lookup_from_file(struct lookup_data **data,char *file,char separator)
                     c_data = c_data->next;
                 }
                 c_data->next = NULL;
-                c_data->key = xstrdup(line);
-                c_data->value = xstrdup(p);
+                c_data->key = xustrdup(line);
+                c_data->value = xustrdup(p);
             }
         }
     } while(line_len != -1);
@@ -939,8 +946,8 @@ expand_non_print(char *s,uint8_t **t)
     num[4] = 0;
     len = 0;
     
-    *t = xstrdup(s);
-    w = *t;
+    *t = xustrdup(s);
+    w = (char *) *t;
 
     while(*s)
     {
@@ -1316,11 +1323,11 @@ parserc(char *rcfile,char *include_field_list)
                             c_output->file_header = NULL;
                             c_output->file_trailer = NULL;
                             c_output->header = NULL;
-                            c_output->data = "%d";
+                            c_output->data = (uint8_t *) "%d";
                             c_output->lookup = NULL;
                             c_output->separator = NULL;
                             c_output->record_header = NULL;
-                            c_output->record_trailer = "\n";
+                            c_output->record_trailer = (uint8_t *) "\n";
                             c_output->group_header = NULL;
                             c_output->group_trailer = NULL;
                             c_output->element_header = NULL;
@@ -1343,7 +1350,7 @@ parserc(char *rcfile,char *include_field_list)
                             status = PS_W_OUTPUT;
                         } else if(strcmp(values[0],N_LOOKUP) == 0)
                         {
-                            register int i;
+                            int i;
                             if(c_lookup == NULL)
                             {
                                 c_lookup = xmalloc(sizeof(struct lookup));
@@ -1356,7 +1363,7 @@ parserc(char *rcfile,char *include_field_list)
                             c_lookup->next = NULL;
                             c_lookup->name = xstrdup(values[1]);
                             c_lookup->type = EXACT;
-                            c_lookup->default_value = "";
+                            c_lookup->default_value = (uint8_t *) "";
                             for(i = 0;i < MAX_EXPR_HASH;i++) c_lookup->data[i] = NULL;
                             status = PS_W_LOOKUP;
                         } else if(strcmp(values[0],N_CONST) == 0)
@@ -1542,14 +1549,14 @@ parserc(char *rcfile,char *include_field_list)
                                 int rc,buflen;
                                 char *errbuf;
 
-                                rc = regcomp(&c_id->reg,c_id->key,REG_EXTENDED | REG_NOSUB);
+                                rc = regcomp(&c_id->reg,(const char *) c_id->key,REG_EXTENDED | REG_NOSUB);
                                 if(rc)
                                 {
                                     buflen = regerror(rc,&c_id->reg,NULL,0);
                                     errbuf = xmalloc(buflen + 1);
                                     regerror(rc,&c_id->reg,errbuf,buflen);
                                     error_in_line();
-                                    panic("Error in regular expression",c_id->key,errbuf);
+                                    panic("Error in regular expression",(char *) c_id->key,errbuf);
                                 }
                                 c_id->regexp = 1;
 #else
@@ -1720,46 +1727,46 @@ parserc(char *rcfile,char *include_field_list)
                     case PS_OUTPUT:
                         if(strcmp(values[0],N_FILE_HEADER) == 0)
                         {
-                            c_output->file_header = xstrdup(values[1]);
+                            c_output->file_header = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_FILE_TRAILER) == 0)
                         {
-                            c_output->file_trailer = xstrdup(values[1]);
+                            c_output->file_trailer = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_HEADER) == 0)
                         {
-                            c_output->header = xstrdup(values[1]);
+                            c_output->header = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_DATA) == 0)
                         {
-                            c_output->data = xstrdup(values[1]);
+                            c_output->data = xustrdup(values[1]);
                         } else if (strcmp(values[0],N_LOOKUP) == 0)
                         {
-                            c_output->lookup = xstrdup(values[1]);
+                            c_output->lookup = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_SEPARATOR) == 0)
                         {
-                            c_output->separator = xstrdup(values[1]);
+                            c_output->separator = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_RECORD_HEADER) == 0)
                         {
-                            c_output->record_header = xstrdup(values[1]);
+                            c_output->record_header = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_RECORD_TRAILER) == 0)
                         {
                             if (values[1][0])
                             {
-                                c_output->record_trailer = xstrdup(values[1]);
+                                c_output->record_trailer = xustrdup(values[1]);
                             } else
                             {
                                 c_output->record_trailer = NULL;
                             }
                         } else if(strcmp(values[0],N_GROUP_HEADER) == 0)
                         {
-                            c_output->group_header = xstrdup(values[1]);
+                            c_output->group_header = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_GROUP_TRAILER) == 0)
                         {
-                            c_output->group_trailer = xstrdup(values[1]);
+                            c_output->group_trailer = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_ELEMENT_HEADER) == 0)
                         {
-                            c_output->element_header = xstrdup(values[1]);
+                            c_output->element_header = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_ELEMENT_TRAILER) == 0)
                         {
-                            c_output->element_trailer = xstrdup(values[1]);
+                            c_output->element_trailer = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_JUSTIFY) == 0)
                         {
                             if(!values[1][1])
@@ -1791,7 +1798,7 @@ parserc(char *rcfile,char *include_field_list)
                             }
                         } else if(strcmp(values[0],N_INDENT) == 0)
                         {
-                            c_output->indent = xstrdup(values[1]);
+                            c_output->indent = xustrdup(values[1]);
                         } else if(strcmp(values[0],N_FIELDLIST) == 0)
                         {
                             if(c_output->fl ==  NULL) c_output->fl = parse_include_list(values[1]);
@@ -1863,8 +1870,8 @@ parserc(char *rcfile,char *include_field_list)
                                 c_lookup_data = c_lookup_data->next;
                             }
                             c_lookup_data->next = NULL;
-                            c_lookup_data->key = xstrdup(values[1]);
-                            c_lookup_data->value = xstrdup(values[2]);
+                            c_lookup_data->key = xustrdup(values[1]);
+                            c_lookup_data->value = xustrdup(values[2]);
                         } else if(strcmp(values[0],N_FILE) == 0)
                         {
                             if(opt_count == 1)
@@ -1876,7 +1883,7 @@ parserc(char *rcfile,char *include_field_list)
                             }
                         } else if(strcmp(values[0],N_DEFAULT) == 0)
                         {
-                            c_lookup->default_value = xstrdup(values[1]);
+                            c_lookup->default_value = xustrdup(values[1]);
                         } else 
                         {
                             error_in_line();

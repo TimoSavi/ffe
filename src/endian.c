@@ -143,9 +143,9 @@ endian_and_align(uint8_t *s,int t_endian, int s_endian, int bytes)
 {
     if(t_endian == s_endian || bytes < 2)
     {
-        if(bytes > target_size)
+        if((size_t) bytes > target_size)
         {
-            while(bytes > target_size) target_size = target_size * 2;
+            while((size_t) bytes > target_size) target_size = target_size * 2;
             target = xrealloc(target,target_size);
         }
         memcpy(target,s,bytes);

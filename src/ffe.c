@@ -286,7 +286,7 @@ print_version()
 size_t
 hash(char *str,size_t len)
 {
-    register unsigned long h = 5381;
+    unsigned long h = 5381;
     int c;
 
     if(len > 0)
@@ -715,7 +715,7 @@ static void
 add_expression_to_list(struct expr_list **list, char *value)
 {
     size_t h = hash(value,0);
-    register struct expr_list *e = list[h];
+    struct expr_list *e = list[h];
 
     if(e == NULL)
     {
@@ -737,7 +737,7 @@ static void
 read_expression_file(struct expr_list **list, char *file)
 {
     FILE *fp;
-    register int ccount;
+    int ccount;
     size_t line_len = 1024;
     char *line = xmalloc(line_len);
 
@@ -773,7 +773,7 @@ read_expression_file(struct expr_list **list, char *file)
 static void
 init_expr_hash(struct expr_list **list)
 {
-    register int i = 0;
+    int i = 0;
 
     while(i < MAX_EXPR_HASH) list[i++] = NULL;
 }
@@ -875,8 +875,8 @@ static void
 init_expression()
 {
     struct expression *e = expression;
-    register struct expr_list *l;
-    register int i;
+    struct expr_list *l;
+    int i;
     int rc,min_init;
     size_t buflen;
     char *errbuf;

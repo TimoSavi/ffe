@@ -38,7 +38,7 @@ reset_levels(int start, int stop)
 static void
 print_level_text(struct level *l,uint8_t *buffer)
 {
-    register uint8_t *text = buffer;
+    uint8_t *text = buffer;
 
     if(!buffer) return;
     start_write();
@@ -87,7 +87,7 @@ void print_level(struct level *l, uint8_t *buffer, uint8_t *indent, int indent_l
 int
 get_indent_depth(int level_count)
 {
-    register int i,depth = 1;
+    int i,depth = 1;
 
     for(i = 1;i <= level_count;i++) depth += (levels[i] != NULL ? levels[i]->indent_count : 0);
 

@@ -32,7 +32,7 @@
 void *
 xmalloc (size_t size)
 {
-    register void *value = malloc(size);
+    void *value = malloc(size);
     if (value == NULL) panic("Out of memory",NULL,NULL);
     return value;
 }
@@ -40,7 +40,7 @@ xmalloc (size_t size)
 char *
 xstrdup(char *str)
 {
-    register char *ret = strdup(str);
+    char *ret = strdup(str);
     if (ret == NULL) panic("Out of memory",NULL,NULL);
     return ret;
 }
@@ -48,7 +48,7 @@ xstrdup(char *str)
 void *
 xrealloc (void *ptr, size_t size)
 {
-    register void *value = realloc(ptr,size);
+    void *value = realloc(ptr,size);
     if (value == NULL) panic("Out of memory",NULL,NULL);
     return value;
 }
@@ -56,7 +56,7 @@ xrealloc (void *ptr, size_t size)
 FILE *
 xxfopen(char *name, char *mode, char bin_asc)
 {
-    register FILE *ret;
+    FILE *ret;
 
     ret = fopen(name,mode);
     if(ret == NULL) panic("Error in opening file",name,strerror(errno));
@@ -64,6 +64,8 @@ xxfopen(char *name, char *mode, char bin_asc)
 #if defined(HAVE_SETMODE) && defined(WIN32)
     if(bin_asc == 'a') setmode(fileno(ret),O_TEXT);
     if(bin_asc == 'b') setmode(fileno(ret),O_BINARY);
+#else
+    (void) bin_asc;
 #endif
     return ret;
 }
@@ -85,6 +87,8 @@ file_to_text(FILE *fp)
 {
 #if defined(HAVE_SETMODE) && defined(WIN32)
     setmode(fileno(fp),O_TEXT);
+#else
+    (void) fp;
 #endif
 }
 

@@ -170,7 +170,7 @@ struct replace {
 /* expression values */
 struct expr_list {
     char *value;
-    int value_len;
+    size_t value_len;
 #if HAVE_REGEX
     regex_t reg;
 #endif
@@ -419,7 +419,7 @@ extern void
 writec(uint8_t);
 
 extern void
-writes(uint8_t *);
+writes(const void *);
 
 extern void
 start_write();

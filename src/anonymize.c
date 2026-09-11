@@ -79,11 +79,13 @@ void init_libgcrypt()
 static int get_normalized_field(struct field *f,char *type,uint8_t quote,int len,uint8_t *buffer,uint8_t *nbuffer)
 {
    int copy_length = 0;
-   register int i;
-   register uint8_t *data;
+   int i;
+   uint8_t *data;
    int inside_quote;
    uint8_t separator;
    uint8_t *start;
+
+   (void) len;
    uint8_t c;
    uint8_t *data_end;
    uint8_t *stop;
@@ -249,8 +251,8 @@ static void write_scrambled_field(struct field *f,char *type,uint8_t quote,uint8
 {
     int quoted;
     uint8_t *data;
-    register int i;
-    register uint8_t c,t;
+    int i;
+    uint8_t c,t;
 
     switch(type[0])
     {
@@ -317,7 +319,7 @@ static void scramble_MASK(uint8_t *scramble,int length,uint8_t mask)
 
 static void scramble_HASH(int ftype,int hash_length,unsigned char *hash,int scramble_length,uint8_t *scramble,int num_chars,char *chars)
 {
-    register int i;
+    int i;
 
     if(hash_length < 1) return;
 
@@ -452,11 +454,11 @@ static int create_scramble(int ftype,uint8_t *scramble,int normalized_length,uin
             if(hash_length) scramble_HASH(ftype,hash_length,hash,scramble_length,scramble,NUM_NUMBER_CHARS,crypt_number_chars); else scramble_length = 0;
             break;
         case A_HASH:
-            hash_length = md_hash(hash,normalized_length,normalized_field,a->key_length > 0 ? atoi(a->key) : 16);
+            hash_length = md_hash(hash,normalized_length,normalized_field,a->key_length > 0 ? atoi((const char *) a->key) : 16);
             if(hash_length) scramble_HASH(ftype,hash_length,hash,scramble_length,scramble,NUM_ASCII_CHARS,crypt_ascii_chars); else scramble_length = 0;
 	    break;
         case A_NHASH:
-            hash_length = md_hash(hash,normalized_length,normalized_field,a->key_length > 0 ? atoi(a->key) : 16);
+            hash_length = md_hash(hash,normalized_length,normalized_field,a->key_length > 0 ? atoi((const char *) a->key) : 16);
             if(hash_length) scramble_HASH(ftype,hash_length,hash,scramble_length,scramble,NUM_NUMBER_CHARS,crypt_number_chars); else scramble_length = 0;
 	    break;
     }
