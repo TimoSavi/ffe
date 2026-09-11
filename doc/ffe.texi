@@ -217,6 +217,10 @@ Print only those records for which the @var{expression} evaluates to true.
 Expressions are combined with logical and, default is logical or.
 Note that if the same field and operator appear several time in expressions they are always compared with logical or.
 
+@item -A @var{name}
+@itemx --anonymize=@var{name}
+Anonymize input fields using anonymization set @var{name}.
+
 @item -X
 @itemx --casecmp
 Expressions are evaluated using case insensitive comparison
@@ -789,11 +793,11 @@ The anonymization will be done if command line option @option{-A,--anonymize} is
 @noindent
 Anonymize options:
 @table @code
-@item method @var{field} @var{method} @var{start} @var{length} @var{parameter}
+@item method @var{field} @var{method} [@var{start}] [@var{length}] [@var{parameter}]
 All fields named @var{field} in the current structure will be anonymized using method @var{method}.
 As default the whole field is anonymized. Some parts of the field can be left non-anonymized using
 @var{start} and @var{length}. @var{start} is the byte position where the anonymization starts, first byte is number 1.
-If @var{start} is negative the anonymization starts from the end of the field.
+If @var{start} is negative the anonymization starts backwards from the end of the field (e.g. -1 refers to the last byte).
 If @var{length} is given then @var{length} number of bytes is anonymized after start position, default value 0 means the rest of the field.
 Only @var{field} and @var{method} are mandatory.
 @*
@@ -801,18 +805,18 @@ Only @var{field} and @var{method} are mandatory.
 Values for @var{method}:
 @table @code
 @item MASK
-Field will be masked with character '0'. Different character can be given with @var{parameter}.
+Field will be masked with character '0'. A different masking character can be given with @var{parameter}.
 @item RANDOM
 @itemx NRANDOM
 Field will be filled with randomly selected bytes.
 @item HASH
 @itemx NHASH
-Field will be filled with data from hash calculated from the original field. 
-This method always yields the same result with the same input. The hash length in bytes can be given with @var{parameter}.
-Default hash length is 16, valid values for hash length are 16, 32 and 64.
+Field will be filled with data derived from a cryptographic hash of the original field content.
+This method preserves referential integrity: identical input values always produce identical anonymized output across multiple files and runs.
+The hash digest length in bytes can be specified with @var{parameter} (default is 16 for MD5; 32 for SHA-256 and 64 for SHA-512 are also supported).
 @end table
-Methods RANDOM and HASH use characters @code{0-9,A-Z,a-z} and space for text fields. Methods NRANDOM and NHASH use only characters @code{0-9}. 
-For binary fields all byte values are used. BCD coded fields are always filled with BCD values @code{0-9}. 
+Methods RANDOM and HASH use characters @code{0-9,A-Z,a-z} and space for text fields. Methods NRANDOM and NHASH use only numeric digits @code{0-9}. 
+For binary fields all byte values (@code{0x00-0xFF}) are used. BCD coded fields are always filled with BCD values @code{0-9}. 
 @end table
 
 @subheading Command Substitution

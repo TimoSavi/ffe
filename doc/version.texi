@@ -1,4 +1,4 @@
-@set UPDATED 10 September 2026
+@set UPDATED 11 September 2026
 @set UPDATED-MONTH September 2026
 @set EDITION 0.4.0a
 @set VERSION 0.4.0a

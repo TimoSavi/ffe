@@ -202,6 +202,10 @@ The format for running the 'ffe' program is:
      Note that if the same field and operator appear several time in
      expressions they are always compared with logical or.
 
+'-A NAME'
+'--anonymize=NAME'
+     Anonymize input fields using anonymization set NAME.
+
 '-X'
 '--casecmp'
      Expressions are evaluated using case insensitive comparison
@@ -869,34 +873,37 @@ length.
      }
    The anonymization will be done if command line option
 '-A,--anonymize' is given with NAME.  Anonymize options:
-'method FIELD METHOD START LENGTH PARAMETER'
+'method FIELD METHOD [START] [LENGTH] [PARAMETER]'
      All fields named FIELD in the current structure will be anonymized
      using method METHOD.  As default the whole field is anonymized.
      Some parts of the field can be left non-anonymized using START and
      LENGTH.  START is the byte position where the anonymization starts,
      first byte is number 1.  If START is negative the anonymization
-     starts from the end of the field.  If LENGTH is given then LENGTH
-     number of bytes is anonymized after start position, default value 0
-     means the rest of the field.  Only FIELD and METHOD are mandatory.
+     starts backwards from the end of the field (e.g.  -1 refers to the
+     last byte).  If LENGTH is given then LENGTH number of bytes is
+     anonymized after start position, default value 0 means the rest of
+     the field.  Only FIELD and METHOD are mandatory.
 
      Values for METHOD:
      'MASK'
-          Field will be masked with character '0'.  Different character
-          can be given with PARAMETER.
+          Field will be masked with character '0'.  A different masking
+          character can be given with PARAMETER.
      'RANDOM'
      'NRANDOM'
           Field will be filled with randomly selected bytes.
      'HASH'
      'NHASH'
-          Field will be filled with data from hash calculated from the
-          original field.  This method always yields the same result
-          with the same input.  The hash length in bytes can be given
-          with PARAMETER.  Default hash length is 16, valid values for
-          hash length are 16, 32 and 64.
+          Field will be filled with data derived from a cryptographic
+          hash of the original field content.  This method preserves
+          referential integrity: identical input values always produce
+          identical anonymized output across multiple files and runs.
+          The hash digest length in bytes can be specified with
+          PARAMETER (default is 16 for MD5; 32 for SHA-256 and 64 for
+          SHA-512 are also supported).
      Methods RANDOM and HASH use characters '0-9,A-Z,a-z' and space for
-     text fields.  Methods NRANDOM and NHASH use only characters '0-9'.
-     For binary fields all byte values are used.  BCD coded fields are
-     always filled with BCD values '0-9'.
+     text fields.  Methods NRANDOM and NHASH use only numeric digits
+     '0-9'.  For binary fields all byte values ('0x00-0xFF') are used.
+     BCD coded fields are always filled with BCD values '0-9'.
 
 Command Substitution
 --------------------
@@ -1918,11 +1925,11 @@ Node: Overview1958
 Node: Samples2612
 Node: Invoking ffe4103
 Node: Invocation4690
-Node: Configuration8928
-Node: Guessing34399
-Node: Limits36005
-Node: ffe configuration36413
-Node: Problems58175
+Node: Configuration9016
+Node: Guessing34702
+Node: Limits36308
+Node: ffe configuration36716
+Node: Problems58478
 
 End Tag Table
 

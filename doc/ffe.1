@@ -521,25 +521,25 @@ Defines one anonymization set named \fIname\fR.
 
 .SS Anonymization options:
 .TP 
-\fBmethod\fR \fIfield\fR \fItype\fR [\fIstart\fR] [\fIlength\fR] [\fIkey\fR]
-Specifies the anonymization method for field \fIfield\fR. \fIstart\fR is the start position in the field (default 1, negative values count backwards from the end of the field). \fIlength\fR is the number of characters to anonymize (default 0, meaning all remaining characters).
+\fBmethod\fR \fIfield\fR \fItype\fR [\fIstart\fR] [\fIlength\fR] [\fIparameter\fR]
+Specifies the anonymization method for field \fIfield\fR. \fIstart\fR is the start position in the field (default 1, negative values count backwards from the end of the field). \fIlength\fR is the number of characters to anonymize (default 0, meaning all remaining characters). Only \fIfield\fR and \fItype\fR are mandatory.
 
 \fItype\fR specifies the anonymization algorithm:
 .IP 
 \fBMASK\fR
-Overwrites field characters with a fixed masking character specified in \fIkey\fR (default is '*').
+Overwrites field characters with a fixed masking character specified in \fIparameter\fR (default is '0').
 .IP 
 \fBRANDOM\fR
-Replaces field characters with random printable ASCII characters.
+Replaces field characters with randomly generated characters (alphanumeric and space for text, all byte values for binary, BCD digits for BCD fields).
 .IP 
 \fBNRANDOM\fR
-Replaces field characters with random numeric digits ('0'\-'9').
+Replaces field characters with randomly generated numeric digits ('0'\-'9').
 .IP 
 \fBHASH\fR
-Hashes field characters into reproducible printable ASCII characters using SHA-1/MD5 with an optional HMAC key \fIkey\fR (default key length is 16).
+Hashes field characters into reproducible characters (alphanumeric and space for text) using a cryptographic hash. Identical input values always produce identical anonymized values across runs, preserving referential integrity and joinability across files. The hash digest length in bytes can be specified in \fIparameter\fR (default 16 for MD5; 32 for SHA-256 and 64 for SHA-512 are also supported).
 .IP 
 \fBNHASH\fR
-Hashes field characters into reproducible numeric digits ('0'\-'9') using SHA-1/MD5 with an optional HMAC key \fIkey\fR (default key length is 16).
+Hashes field characters into reproducible numeric digits ('0'\-'9') using a cryptographic hash. Identical input values always produce identical anonymized numeric values across runs. The hash digest length in bytes can be specified in \fIparameter\fR (default 16 for MD5; 32 for SHA-256 and 64 for SHA-512 are also supported).
 
 .SS Input Preprocessor
 
@@ -594,9 +594,23 @@ output XML {
     indent " "
 .br 
 }
- 
-    
-        
+
+.PP
+Anonymizing fields using the \fB\-A\fR option:
+.br
+.nf
+anonymize personnel {
+    method FirstName HASH 2
+    method LastName HASH 2
+    method Age RANDOM
+}
+.fi
+.br
+Command:
+.br
+\fBffe \-A personnel \-p raw \-o personnel_anon.fix personnel.fix\fR
+.PP
+In this example, the first character of \fBFirstName\fR and \fBLastName\fR is preserved (start position is 2). Names are deterministically hashed to preserve relationships across files, while \fBAge\fR is replaced with random digits.
 
 
 .SH "SEE ALSO"
