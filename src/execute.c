@@ -687,7 +687,7 @@ vote_record(uint8_t quote,char *type,int header,struct record *record,int length
                 } else
 #endif
                 {
-                    if(strncmp((const char *) i->key,(const char *) &read_buffer[i->position -1],i->length) == 0) vote++;
+                    if(i->position >= 1 && length >= (int)(i->position - 1 + i->length) && strncmp((const char *) i->key,(const char *) &read_buffer[i->position -1],i->length) == 0) vote++;
                 }
                 break;
             case SEPARATED:
@@ -721,7 +721,7 @@ vote_record(uint8_t quote,char *type,int header,struct record *record,int length
                 } else
 #endif
                 {
-                    if(memcmp(i->key,&read_buffer[i->position - 1],i->length) == 0) vote++;
+                    if(i->position >= 1 && length >= (int)(i->position - 1 + i->length) && memcmp(i->key,&read_buffer[i->position - 1],i->length) == 0) vote++;
                 }
                 break;
         }

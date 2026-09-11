@@ -2,14 +2,16 @@
 # Common test environment and assertion helpers for ffe test suite
 
 srcdir="${srcdir:-.}"
-if [ -n "$top_builddir" ] && [ -x "$top_builddir/src/ffe" ]; then
-    FFE="$top_builddir/src/ffe"
-elif [ -x "./src/ffe" ]; then
-    FFE="./src/ffe"
-elif [ -x "../src/ffe" ]; then
-    FFE="../src/ffe"
-else
-    FFE="ffe"
+if [ -z "$FFE" ]; then
+    if [ -n "$top_builddir" ] && [ -x "$top_builddir/src/ffe" ]; then
+        FFE="$top_builddir/src/ffe"
+    elif [ -x "./src/ffe" ]; then
+        FFE="./src/ffe"
+    elif [ -x "../src/ffe" ]; then
+        FFE="../src/ffe"
+    else
+        FFE="ffe"
+    fi
 fi
 
 TESTDIR="$srcdir/test"
