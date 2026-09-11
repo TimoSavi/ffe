@@ -1167,6 +1167,7 @@ main(int argc, char **argv)
     close_output_file();
 
     if(output_to_use != NULL) free(output_to_use);
+    clear_binary_guess_error();
 
     exit(EXIT_SUCCESS);
 }

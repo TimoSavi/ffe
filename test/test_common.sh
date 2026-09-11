@@ -17,8 +17,9 @@ fi
 TESTDIR="$srcdir/test"
 RCFILE="$TESTDIR/fferc"
 
-if [ ! -x "$FFE" ]; then
-    echo "ERROR: ffe binary not found at $FFE" >&2
+FFE_CMD=$(echo "$FFE" | awk '{print $1}')
+if [ ! -x "$FFE_CMD" ] && ! command -v "$FFE_CMD" >/dev/null 2>&1; then
+    echo "ERROR: ffe binary or runner not found at $FFE_CMD" >&2
     exit 99
 fi
 

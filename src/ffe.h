@@ -413,6 +413,12 @@ extern char *
 guess_binary_structure();
 
 extern void
+clear_binary_guess_error(void);
+
+extern void
+flush_binary_guess_error(void);
+
+extern void
 file_to_text(FILE *);
 
 extern void

@@ -812,11 +812,34 @@ vote_binary(int buffer_size)
 }
 
 
+static char *binary_guess_error = NULL;
+
+void
+clear_binary_guess_error(void)
+{
+    if(binary_guess_error != NULL)
+    {
+        free(binary_guess_error);
+        binary_guess_error = NULL;
+    }
+}
+
+void
+flush_binary_guess_error(void)
+{
+    if(binary_guess_error != NULL)
+    {
+        fprintf(stderr,"%s\n",binary_guess_error);
+        free(binary_guess_error);
+        binary_guess_error = NULL;
+    }
+}
+
 /* calculates votes for structures */
 /* returns pointer for structure name having all lines/blocks matched, in other case NULL */
-/* votes has the vote count hat must mach */
-    char *
-check_votes(int votes)
+/* votes has the vote count that must match */
+static char *
+check_votes(int votes, int buffer_error, int *error_count)
 {
     struct structure *s = structure;
     char *winner = NULL;
@@ -833,9 +856,27 @@ check_votes(int votes)
             {
                 if(!errors) 
                 {
-                    fprintf(stderr,"%s: Input data matches several structures: \'%s\'",program,winner);
+                    if(buffer_error)
+                    {
+                        clear_binary_guess_error();
+                        size_t len = strlen(program) + strlen(": Input data matches several structures: '") + strlen(winner) + 5;
+                        binary_guess_error = xmalloc(len);
+                        snprintf(binary_guess_error, len, "%s: Input data matches several structures: \'%s\'", program, winner);
+                    } else
+                    {
+                        fprintf(stderr,"%s: Input data matches several structures: \'%s\'",program,winner);
+                    }
                 } 
-                fprintf(stderr," \'%s\'",s->name);
+                if(buffer_error)
+                {
+                    size_t cur_len = strlen(binary_guess_error);
+                    size_t add_len = strlen(s->name) + 5;
+                    binary_guess_error = xrealloc(binary_guess_error, cur_len + add_len);
+                    snprintf(binary_guess_error + cur_len, add_len, " \'%s\'", s->name);
+                } else
+                {
+                    fprintf(stderr," \'%s\'",s->name);
+                }
                 errors++;
             }
         }
@@ -844,9 +885,13 @@ check_votes(int votes)
     }
     if(errors) 
     {
-        fprintf(stderr,"\n");
+        if(!buffer_error)
+        {
+            fprintf(stderr,"\n");
+        }
         winner = NULL;
     }
+    if(error_count != NULL) *error_count = errors;
     return winner;
 }
 
@@ -870,7 +915,7 @@ guess_binary_structure()
     if(buffer_size > 0)
     {
         vote_binary(buffer_size);
-        ret = check_votes(1);
+        ret = check_votes(1, 1, NULL);
         reset_guessing();
     }
     
@@ -887,10 +932,16 @@ guess_structure()
 {
     int memory_used = 0;
     int len;
+    int text_errors = 0;
+    char *ret;
         
     len = init_guessing();
 
-    if(len <= 0) return NULL;
+    if(len <= 0)
+    {
+        flush_binary_guess_error();
+        return NULL;
+    }
 
     do
     {
@@ -905,7 +956,21 @@ guess_structure()
 
     reset_guessing();
 
-    return check_votes(guess_lines);
+    ret = check_votes(guess_lines, 0, &text_errors);
+    if(ret != NULL)
+    {
+        clear_binary_guess_error();
+    } else
+    {
+        if(text_errors == 0)
+        {
+            flush_binary_guess_error();
+        } else
+        {
+            clear_binary_guess_error();
+        }
+    }
+    return ret;
 }
 
 /* start write to write buffer */

@@ -5,6 +5,7 @@
     * Updated anonymization documentation and man page
     * Added automated Markdown documentation generation
     * Added comprehensive automated test suite and anonymized test datasets
+    * Suppressed ambiguous binary structure warning when text-based guessing succeeds
 
 2025-03-21 Timo Savinen <tjsa@iki.fi>
     * version 0.4.0a
