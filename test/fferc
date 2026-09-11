@@ -1,0 +1,1217 @@
+# ffe configuration file
+
+output default {
+   record_header "%s - %r - %o - %O -- %f\n"
+   data "%n=<%d>\n"
+   justify =
+   indent " "
+}
+
+output bin {
+   record_header "%s - %r - %o - %O - %i - %I - %f\n"
+   data "%n=<%d>\t\t(%h)\n"
+   lookup "%n=<%d>\t\t(%h) (%l)\n"
+   justify =
+   indent " "
+   hex-caps yes
+}
+
+lookup LookupAA
+{
+   pair 1 TIN
+   pair 2 NTA
+   pair 3 roktewN
+   pair 4 BUS
+   pair 6 adebtrAvbie
+   pair 0 nonnUwk
+   default-value "nonnUwk TON"
+}
+
+lookup LookupAB 
+{
+    pair 00 COM
+    pair 10 ORWF
+    pair 20 TMC
+    pair 01 "In COM"
+    pair 11 "In ORWF"
+    pair 02 "3G COM"
+    pair 12 "3G ORWF"
+    pair 22 "3G TMC"
+    pair 03 "3G IN COM"
+    pair 13 "3G IN ORWF"
+    default-value "nonnUwk service type"
+}
+
+lookup LookupAC
+{
+    pair 0000 aDulfte
+    pair 1000 "cev00ie 0rS1"
+    pair 2000 "00ci2S0vre e"
+    pair 0151 "ecS5ei v011r"
+    pair 1151 "c1Se1eir1v 5"
+    pair 2151 "15vr 12ecSei"
+}
+
+lookup LookupAD {
+    search exact
+    pair 100 "re10raB0cverSe i e"
+    pair 120 "it0vSreae1a cD2"
+    pair 121 "vtriaDc 1a1Se 2e"
+    pair 122 "eiarc2vtD eSa21"
+    pair 123 "evcDe 1S 2itr3aa"
+    pair 124 "iSaare t D14c2ve"
+    pair 125 "ariatev1e5cSD2"
+    pair 126 "e21rSvaaDciet 6"
+    pair 127 "etSe2D7crava1i"
+    pair 130 "e 3DeSa10trcavi"
+    pair 132 "DSere2ia c1va3 t"
+    pair 134 "eS1ite D4a3rcav"
+    pair 135 "ec5i Dv3 1aSaret"
+    pair 136 "eSraea3 6D1t civ"
+    pair 137 "ic7tr1a3 vaSeeD"
+    pair 140 "S1 isecA4e0crec vs"
+}
+
+anonymize AnonAA
+{
+     method FieldAI MASK 6 5 0
+}
+
+anonymize AnonAB
+{
+     method FieldAN HASH 4
+}
+
+anonymize AnonAC
+{
+     method FieldAN RANDOM 4
+}
+
+
+structure StructAA
+{
+   type fixed
+   record RecordAA {
+      id 1 10
+      field FieldAA	2
+      field FieldAB		5
+      field FieldAC	5
+      field FieldAD	5
+      field FieldAE		1
+      field FieldAF		32
+      field FieldAG			13
+      field FieldAH	6
+      field FieldAI	6
+      field FieldAJ	12
+      field FieldAK		5
+      field FieldAL	2
+      field FieldAM	12
+      field FieldAN		8
+      field FieldAO		2
+      field FieldAP	6
+      field FieldAQ		5
+      field FieldAR	1
+      field FieldAS			32
+   }
+   
+   
+   record RecordAB {
+      id 1 20
+      field FieldAA		2
+      field FieldAB		6
+      field FieldAC		1
+      field FieldAD			15 
+      field FieldAE			16 
+      field FieldAF	1
+      field FieldAG		1 LookupAA
+      field FieldAH		1
+      field FieldAI	21
+      field FieldAJ		3 LookupAD
+      field FieldAK	1
+      field FieldAL	2
+      field FieldAM	1
+      field FieldAN	1
+      field FieldAO	1
+      field FieldAP		1
+      field FieldAQ		2 
+      field FieldAR		1
+      field FieldAS		2
+      field FieldAT		1
+      field FieldAU		2
+      field FieldAV		1
+      field FieldAW		2
+      field FieldAX		1
+      field FieldAY		2
+      field FieldAZ			15
+      field FieldBA		5
+      field FieldBB			5
+      field FieldBC		1
+      field FieldBD		2
+      field FieldBE		2
+      field FieldBF		2
+      field FieldBG	6
+      field FieldBH	1
+      field FieldBI	6
+      field FieldBJ	6
+      field FieldBK			9
+      field FieldBL		1
+      field FieldBM		1
+      field FieldBN	1
+      field FieldBO		6
+      field FieldBP		1
+      field FieldBQ			8
+      field FieldBR	15
+      field FieldBS		15
+      field FieldBT		2 LookupAB
+      field FieldBU		4 LookupAC
+      field FieldBV		15 
+      field FieldBW		2
+      field FieldBX		1
+      field FieldBY		10
+      field FieldBZ	3
+      field FieldCA		2
+      field FieldCB		3
+      field FieldCC		2
+      field FieldCD	2
+      field FieldCE	2
+      field FieldCF	2
+      field FieldCG	2
+      field FieldCH		2
+      field FieldCI			10
+      field FieldCJ	15
+      field FieldCK		1
+      field FieldCL		1
+      field FieldCM			21
+   }
+
+   
+   
+   
+   
+
+    record RecordAB {
+      id 1 20
+      field FieldAA		2
+      field FieldAB		6
+      field FieldAC		1
+      field FieldAD			15 
+      field FieldAE			16 
+      field FieldAF	1
+      field FieldAG		1 LookupAA
+      field FieldAH		1
+      field FieldAI	21
+      field FieldAJ		3 LookupAD
+      field FieldAK	1
+      field FieldAL	2
+      field FieldAM	1
+      field FieldAN	1
+      field FieldAO	1
+      field FieldAP		1
+      field FieldAQ		2 
+      field FieldAR		1
+      field FieldAS		2
+      field FieldAT		1
+      field FieldAU		2
+      field FieldAV		1
+      field FieldAW		2
+      field FieldAX		1
+      field FieldAY		2
+      field FieldAZ			15
+      field FieldBA		5
+      field FieldBB			5
+      field FieldBC		1
+      field FieldBD		6
+      field FieldBE	6
+      field FieldBF	1
+      field FieldBG	6
+      field FieldBH	6
+      field FieldBI			9
+      field FieldBJ		1
+      field FieldBK		1
+      field FieldBL	1
+      field FieldBM		6
+      field FieldBN		1
+      field FieldBO			8
+      field FieldBP	15 * *  * "%s"
+      field FieldBQ		15
+      field FieldBR		2 LookupAB
+      field FieldBS		4 LookupAC
+      field FieldBT		15 
+      field FieldBU		2
+      field FieldBV		1
+      field FieldBW		10
+      field FieldBX	3
+      field FieldBY		2
+      field FieldBZ		3
+      field FieldCA		2
+      field FieldCB	2
+      field FieldCC	2
+      field FieldCD	2
+      field FieldCE	2
+      field FieldCF		2
+      field FieldCG			10
+      field FieldCH	15
+      field FieldCI		1
+      field FieldCJ		1
+      field FieldCK			21
+      field FieldCL 31
+      field FieldCM 1
+      field FieldCN 1
+      field FieldCO 1
+      field FieldCP 1
+      field FieldCQ 10
+      field FieldCR 10
+      field FieldCS 31
+      field FieldCT 1
+      field FieldCU 80
+      field FieldCV 2
+      field FieldCW 2
+      field FieldCX 10
+      field FieldCY 10
+  } 
+     
+
+   
+     
+
+   
+
+   
+   
+   
+   
+   
+   
+   record RecordAC {
+      id 1 90
+      field FieldAA		2
+      field FieldAB			5
+      field FieldAC		5
+      field FieldAD	5
+      field FieldAE	6
+      field FieldAF		6
+      field FieldAG		6
+      field FieldAH		5
+      field FieldAI		6
+      field FieldAJ		6
+      field FieldAK		5
+      field FieldAL		12
+      field FieldAM	12
+      field FieldAN	12
+      field FieldAO			67
+   }
+
+   
+}
+
+structure StructAB	{
+   type separated ,
+
+   record RecordAD
+   {
+      field FieldAA
+      field FieldAB
+      field FieldAC
+      field FieldAD
+      field FieldAE 
+      field FieldAF
+      field FieldAG
+   }
+
+
+
+
+   	
+
+   record RecordAE	{
+      id 1 1
+        field FieldAA
+        field FieldAB
+        field FieldAC
+        field FieldAD
+        field FieldAE
+        field FieldAF
+        field FieldAG
+        field FieldAH
+        field FieldAI
+        field FieldAJ
+        field FieldAK
+        field FieldAL
+        field FieldAM
+        field FieldAN
+        field FieldAO
+        field FieldAP
+        field FieldAQ
+        field FieldAR
+        field FieldAS
+        field FieldAT
+        field FieldAU
+        field FieldAV
+        field FieldAW
+        field FieldAX
+        field FieldAY
+        field FieldAZ
+        field FieldBA
+        field FieldBB
+        field FieldBC
+        field FieldBD
+        field FieldBE
+        field FieldBF
+        field FieldBG
+        field FieldBH
+        field FieldBI
+        field FieldBJ
+        field FieldBK
+        field FieldBL
+        field FieldBM
+        field FieldBN
+        field FieldBO
+        field FieldBP
+        field FieldBQ
+        field FieldBR
+        field FieldBS
+        field FieldBT
+        field FieldBU
+        field FieldBV
+        field FieldBW
+        field FieldBX
+        field FieldBY
+        field FieldBZ
+        field FieldCA
+        field FieldCB
+        field FieldCC
+        field FieldCD
+        field FieldCE
+        field FieldCF
+        field FieldCG
+        field FieldCH
+        field FieldCI
+        field FieldCJ
+        field FieldCK
+        field FieldCL
+        field FieldCM
+        field FieldCN
+        field FieldCO
+        field FieldCP
+        field FieldCQ
+        field FieldCR
+        field FieldCS
+        field FieldCT
+        field FieldCU
+        field FieldCV
+        field FieldCW
+        field FieldCX
+        field FieldCY
+        field FieldCZ
+        field FieldDA
+        field FieldDB
+        field FieldDC
+        field FieldDD
+        field FieldDE
+        field FieldDF
+        field FieldDG
+        field FieldDH
+        field FieldDI
+        field FieldDJ
+        field FieldDK
+        field FieldDL
+        field FieldDM
+        field FieldDN
+        field FieldDO
+        field FieldDP
+        field FieldDQ
+        field FieldDR
+        field FieldDS
+        field FieldDT
+        field FieldDU
+        field FieldDV
+        field FieldDW
+        field FieldDX
+        field FieldDY
+        field FieldDZ
+        field FieldEA
+        field FieldEB
+        field FieldEC
+        field FieldED
+        field FieldEE
+        field FieldEF
+        field FieldEG
+        field FieldEH
+        field FieldEI
+        field FieldEJ
+        field FieldEK
+        field FieldEL
+        field FieldEM
+        field FieldEN
+        field FieldEO
+        field FieldEP
+        field FieldEQ
+        field FieldER
+        field FieldES
+        field FieldET
+        field FieldEU
+        field FieldEV
+        field FieldEW
+        field FieldEX
+        field FieldEY
+        field FieldEZ
+        field FieldFA
+        field FieldFB
+        field FieldFC
+        field FieldFD
+        field FieldFE
+        field FieldFF
+        field FieldFG
+        field FieldFH
+        field FieldFI
+        field FieldFJ
+        field FieldFK
+        field FieldFL
+        field FieldFM
+        field FieldFN
+        field FieldFO
+        field FieldFP
+        field FieldFQ
+        field FieldFR
+        field FieldFS
+        field FieldFT
+        field FieldFU
+        field FieldFV
+        field FieldFW
+        field FieldFX
+        field FieldFY
+        field FieldFZ
+        field FieldGA
+        field FieldGB
+        field FieldGC
+        field FieldGD
+        field FieldGE
+        field FieldGF
+        field FieldGG
+        field FieldGH
+        field FieldGI
+        field FieldGJ
+        field FieldGK
+        field FieldGL
+        field FieldGM
+        field FieldGN
+        field FieldGO
+        field FieldGP
+        field FieldGQ
+        field FieldGR
+        field FieldGS
+        field FieldGT
+        field FieldGU
+        field FieldGV
+        field FieldGW
+        field FieldGX
+        field FieldGY
+        field FieldGZ
+        field FieldHA
+        field FieldHB
+        field FieldHC
+        field FieldHD
+        field FieldHE
+        field FieldHF
+        field FieldHG
+        field FieldHH
+        field FieldHI
+        field FieldHJ
+        field FieldHK
+        field FieldHL       
+        field FieldHM
+        field FieldHN
+        field FieldHO 
+        field FieldHP
+        field FieldHQ
+        field FieldHR 
+        field FieldHS
+ }
+   	
+   record RecordAE	{
+      id 1 1
+        field FieldAA
+        field FieldAB
+        field FieldAC
+        field FieldAD
+        field FieldAE
+        field FieldAF
+        field FieldAG
+        field FieldAH
+        field FieldAI
+        field FieldAJ
+        field FieldAK
+        field FieldAL
+        field FieldAM
+        field FieldAN
+        field FieldAO
+        field FieldAP
+        field FieldAQ
+        field FieldAR
+        field FieldAS
+        field FieldAT
+        field FieldAU
+        field FieldAV
+        field FieldAW
+        field FieldAX
+        field FieldAY
+        field FieldAZ
+        field FieldBA
+        field FieldBB
+        field FieldBC
+        field FieldBD
+        field FieldBE
+        field FieldBF
+        field FieldBG
+        field FieldBH
+        field FieldBI
+        field FieldBJ
+        field FieldBK
+        field FieldBL
+        field FieldBM
+        field FieldBN
+        field FieldBO
+        field FieldBP
+        field FieldBQ
+        field FieldBR
+        field FieldBS
+        field FieldBT
+        field FieldBU
+        field FieldBV
+        field FieldBW
+        field FieldBX
+        field FieldBY
+        field FieldBZ
+        field FieldCA
+        field FieldCB
+        field FieldCC
+        field FieldCD
+        field FieldCE
+        field FieldCF
+        field FieldCG
+        field FieldCH
+        field FieldCI
+        field FieldCJ
+        field FieldCK
+        field FieldCL
+        field FieldCM
+        field FieldCN
+        field FieldCO
+        field FieldCP
+        field FieldCQ
+        field FieldCR
+        field FieldCS
+        field FieldCT
+        field FieldCU
+        field FieldCV
+        field FieldCW
+        field FieldCX
+        field FieldCY
+        field FieldCZ
+        field FieldDA
+        field FieldDB
+        field FieldDC
+        field FieldDD
+        field FieldDE
+        field FieldDF
+        field FieldDG
+        field FieldDH
+        field FieldDI
+        field FieldDJ
+        field FieldDK
+        field FieldDL
+        field FieldDM
+        field FieldDN
+        field FieldDO
+        field FieldDP
+        field FieldDQ
+        field FieldDR
+        field FieldDS
+        field FieldDT
+        field FieldDU
+        field FieldDV
+        field FieldDW
+        field FieldDX
+        field FieldDY
+        field FieldDZ
+        field FieldEA
+        field FieldEB
+        field FieldEC
+        field FieldED
+        field FieldEE
+        field FieldEF
+        field FieldEG
+        field FieldEH
+        field FieldEI
+        field FieldEJ
+        field FieldEK
+        field FieldEL
+        field FieldEM
+        field FieldEN
+        field FieldEO
+        field FieldEP
+        field FieldEQ
+        field FieldER
+        field FieldES
+        field FieldET
+        field FieldEU
+        field FieldEV
+        field FieldEW
+        field FieldEX
+        field FieldEY
+        field FieldEZ
+        field FieldFA
+        field FieldFB
+        field FieldFC
+        field FieldFD
+        field FieldFE
+        field FieldFF
+        field FieldFG
+        field FieldFH
+        field FieldFI
+        field FieldFJ
+        field FieldFK
+        field FieldFL
+        field FieldFM
+        field FieldFN
+        field FieldFO
+        field FieldFP
+        field FieldFQ
+        field FieldFR
+        field FieldFS
+        field FieldFT
+        field FieldFU
+        field FieldFV
+        field FieldFW
+        field FieldFX
+        field FieldFY
+        field FieldFZ
+        field FieldGA
+        field FieldGB
+        field FieldGC
+        field FieldGD
+        field FieldGE
+        field FieldGF
+        field FieldGG
+        field FieldGH
+        field FieldGI
+        field FieldGJ
+        field FieldGK
+        field FieldGL
+        field FieldGM
+        field FieldGN
+        field FieldGO
+        field FieldGP
+        field FieldGQ
+        field FieldGR
+        field FieldGS
+        field FieldGT
+        field FieldGU
+        field FieldGV
+        field FieldGW
+        field FieldGX
+        field FieldGY
+        field FieldGZ
+        field FieldHA
+        field FieldHB
+        field FieldHC
+        field FieldHD
+        field FieldHE
+        field FieldHF
+        field FieldHG
+        field FieldHH
+        field FieldHI
+        field FieldHJ
+        field FieldHK
+        field FieldHL       
+        field FieldHM
+
+
+ }
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+   	
+
+      	
+      	
+      	
+  
+  
+  
+
+
+
+
+}
+
+structure StructAC
+{
+      type binary
+
+      output bin
+
+      
+      record RecordAF      
+      { 
+	id 1  \x29\x00
+	id 3  \x00
+        id 38 \x14\x02\x00\xff
+            field FieldAA                  uint16_le            
+            field FieldAB                    bcd_be_1            
+            field FieldAC            uint8                
+            field FieldAD                uint16_le            
+            field FieldAE           uint16_le            
+            field FieldAF                    bcd_le_10           
+            field FieldAG            hex_le_4            
+            field FieldAH               bcd_le_4            
+            field FieldAI               hex_le_2            
+            field FieldAJ                     hex_le_7            
+            field FieldAK                2            
+            field FieldAL                bcd_le_4            
+      } 
+ 
+
+      record RecordAG
+      { 
+	id 1 \x18\x00
+	id 3 \x10
+            field FieldAA                  uint16_le            
+            field FieldAB                    bcd_be_1            
+            field FieldAC                    bcd_le_10           
+            field FieldAD                       hex_le_7            
+            field FieldAE             hex_le_4            
+      } 
+  
+ 
+ 
+  
+ 
+
+      
+
+ 
+ 
+ 
+ 
+
+      record RecordAH
+      {
+	id 3 \x11
+            field FieldAA                  uint16_le            
+            field FieldAB                    bcd_be_1            
+            field FieldAC                  hex_le_4            
+            field FieldAD                  uint8                
+            field FieldAE                      uint16_le            
+            field FieldAF                 hex_be_5               
+            field FieldAG                    bcd_le_10           
+            field FieldAH     bcd_be_1            
+            field FieldAI      bcd_be_1            
+            field FieldAJ           bcd_be_1           
+            field FieldAK             uint8                
+            field FieldAL                 bcd_le_12           
+            field FieldAM              uint8                
+            field FieldAN                  bcd_le_16           
+            field FieldAO               hex_le_2            
+            field FieldAP           uint8                
+            field FieldAQ             hex_le_1               
+            field FieldAR             hex_le_1               
+            field FieldAS                 hex_le_4               
+            field FieldAT      hex_le_7            
+            field FieldAU          uint32_le            
+            field FieldAV                      uint8                
+            field FieldAW                    uint8                
+            field FieldAX             hex_le_1               
+            field FieldAY          hex_le_3            
+            field FieldAZ                hex_le_2            
+            field FieldBA                   hex_le_1               
+            field FieldBB               hex_le_3            
+            field FieldBC                     hex_le_2            
+            field FieldBD                    hex_le_7            
+            field FieldBE                uint8                
+            field FieldBF                    bcd_le_12           
+            field FieldBG         uint8                
+            field FieldBH             bcd_le_12           
+            field FieldBI                 uint8                
+            field FieldBJ        hex_le_4            
+            field FieldBK                uint8                
+            field FieldBL             uint8                
+            field FieldBM                 bcd_le_12           
+            field FieldBN            uint16_le            
+            field FieldBO                 uint8                
+            field FieldBP       uint8                
+            field FieldBQ              uint8                
+            field FieldBR             bcd_le_12           
+            field FieldBS         uint8                
+            field FieldBT           hex_be_8               
+            field FieldBU          uint8                
+            field FieldBV        hex_le_2            
+            field FieldBW            hex_le_7            
+            field FieldBX     hex_le_2            
+            field FieldBY         uint8                
+            field FieldBZ          hex_le_21           
+            field FieldCA                  uint8                
+            field FieldCB                 uint8
+            field FieldCC     uint8
+            field FieldCD        uint8
+            field FieldCE          uint8
+            field FieldCF       hex_le_4
+            field FieldCG            hex_le_4
+            field FieldCH                    20
+            field FieldCI                   20
+            field FieldCJ                 uint8
+            field FieldCK            uint8
+            field FieldCL             hex_be_5
+            field FieldCM      hex_le_4
+       	    field FieldCN  uint8
+            field FieldCO             bcd_le_16
+       	    field FieldCP         uint8
+            field FieldCQ   uint8
+            field FieldCR       bcd_le_16
+            field FieldCS   uint8
+            field FieldCT  uint8
+            field FieldCU      bcd_le_16
+            field FieldCV    uint8
+            field FieldCW        bcd_le_16
+            field FieldCX		 hex_le_2
+            field FieldCY    		 uint8
+            field FieldCZ           	 uint8
+            field FieldDA           		 hex_le_32
+            field FieldDB     hex_le_8
+            field FieldDC       hex_le_8
+      } 
+ 
+      record RecordAI
+      {
+	id 3 \x12
+            field FieldAA                  uint16_le            
+            field FieldAB                    bcd_be_1            
+            field FieldAC                  hex_le_4            
+            field FieldAD                  uint8                
+            field FieldAE                      uint16_le            
+            field FieldAF                 hex_be_5               
+            field FieldAG                    bcd_le_10           
+            field FieldAH     bcd_be_1            
+            field FieldAI      bcd_be_1            
+            field FieldAJ           bcd_be_1           
+            field FieldAK             uint8                
+            field FieldAL                 bcd_le_12           
+            field FieldAM              uint8                
+            field FieldAN                  bcd_le_16           
+            field FieldAO              hex_le_2            
+            field FieldAP           uint8                
+            field FieldAQ             hex_le_1               
+            field FieldAR             hex_le_1               
+            field FieldAS                 hex_le_4               
+            field FieldAT      hex_le_7            
+            field FieldAU          uint32_le            
+            field FieldAV                      uint8                
+            field FieldAW                    uint8                
+            field FieldAX             hex_le_1               
+            field FieldAY          hex_le_3            
+            field FieldAZ                hex_le_2            
+            field FieldBA                  uint8                
+            field FieldBB               hex_le_3            
+            field FieldBC                     hex_le_2            
+            field FieldBD                uint8                
+            field FieldBE                    bcd_le_12           
+            field FieldBF                  hex_le_4               
+            field FieldBG            bcd_be_1           
+            field FieldBH     hex_le_7            
+            field FieldBI             hex_be_5               
+            field FieldBJ                    hex_le_7            
+            field FieldBK        hex_le_4            
+            field FieldBL           uint8                
+            field FieldBM               bcd_le_12           
+            field FieldBN                uint8                
+            field FieldBO         uint8                
+            field FieldBP             bcd_le_12           
+            field FieldBQ                 uint8                
+            field FieldBR       uint8                
+            field FieldBS              uint8                
+            field FieldBT             bcd_le_12           
+            field FieldBU         uint8                
+            field FieldBV               hex_le_2               
+            field FieldBW              uint8                
+            field FieldBX            hex_le_7            
+            field FieldBY       hex_le_2            
+            field FieldBZ    hex_le_2            
+            field FieldCA        uint8                
+            field FieldCB          hex_le_21           
+            field FieldCC                  uint8                
+            field FieldCD                 uint8 
+            field FieldCE       hex_le_4 
+            field FieldCF            hex_le_4 
+            field FieldCG                    20
+            field FieldCH                   20
+            field FieldCI                 uint8 
+            field FieldCJ            uint8 
+            field FieldCK  uint8
+            field FieldCL        uint8
+            field FieldCM            bcd_le_12
+            field FieldCN          bcd_le_16
+            field FieldCO      uint8
+            field FieldCP                 bcd_le_12
+            field FieldCQ             uint8
+            field FieldCR  uint8
+            field FieldCS      bcd_le_16
+            field FieldCT    uint8
+            field FieldCU        bcd_le_16
+            field FieldCV               hex_le_2
+            field FieldCW                    uint8
+            field FieldCX                  uint8
+            field FieldCY                           hex_le_32
+            field FieldCZ     hex_le_8
+            field FieldDA       hex_le_8
+      }
+ 
+ 
+ 
+ 
+ 
+          
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+      record RecordAJ
+      { 
+	id 3 \x24
+            field FieldAA                  uint16_le            
+            field FieldAB                    bcd_be_1            
+            field FieldAC                  hex_le_4            
+            field FieldAD                  uint8                
+            field FieldAE                      uint16_le            
+            field FieldAF                 hex_be_5               
+            field FieldAG                    bcd_le_10           
+            field FieldAH     bcd_be_1            
+            field FieldAI      bcd_be_1            
+            field FieldAJ      hex_le_7            
+            field FieldAK             hex_be_5               
+            field FieldAL        hex_le_4            
+            field FieldAM           hex_be_8               
+            field FieldAN          uint8                
+            field FieldAO              bcd_le_9            
+            field FieldAP         uint8                
+            field FieldAQ                uint8                
+            field FieldAR                    bcd_le_9            
+            field FieldAS              hex_le_4              
+            field FieldAT          uint8                
+            field FieldAU         uint8                
+            field FieldAV             bcd_le_12           
+            field FieldAW         uint8                
+            field FieldAX             bcd_le_4            
+            field FieldAY        bcd_le_14           
+            field FieldAZ           uint8                
+            field FieldBA            hex_le_7            
+            field FieldBB          hex_le_21          
+            field FieldBC                         uint8                
+            field FieldBD        uint8                
+            field FieldBE  bcd_le_4
+            field FieldBF	 hex_le_4
+            field FieldBG			 uint8
+            field FieldBH	 hex_le_8
+            field FieldBI	 hex_le_8
+      }
+ 
+ 
+ 
+ 
+ 
+ 
+      record RecordAK
+      {
+	id 3 \x28
+            field FieldAA                  uint16_le            
+            field FieldAB                    bcd_be_1            
+            field FieldAC                  hex_le_4            
+            field FieldAD                  uint8                
+            field FieldAE                      uint16_le            
+            field FieldAF                 hex_be_5               
+            field FieldAG                    bcd_le_10           
+            field FieldAH               bcd_be_1            
+            field FieldAI                        hex_be_160                 
+            field FieldAJ             hex_be_5               
+            field FieldAK      hex_le_7            
+            field FieldAL                 uint16_le            
+            field FieldAM           hex_be_8               
+            field FieldAN          uint8                
+            field FieldAO              bcd_le_9            
+            field FieldAP         uint8                
+            field FieldAQ                uint8                
+            field FieldAR        uint8                
+            field FieldAS            hex_le_7            
+            field FieldAT          hex_le_21           
+            field FieldAU		 uint32_le
+            field FieldAV			 uint8
+
+      }
+
+
+      record RecordAL
+      {
+         id 3 \x30
+            field FieldAA                  uint16_le
+            field FieldAB                    bcd_be_1
+            field FieldAC                  hex_le_4
+            field FieldAD                  uint8
+            field FieldAE                      uint16_le
+            field FieldAF                 hex_be_5
+            field FieldAG                    bcd_le_10
+            field FieldAH     bcd_be_1
+            field FieldAI      bcd_be_1
+            field FieldAJ        int32_le
+            field FieldAK           bcd_be_1
+            field FieldAL                   bcd_le_8
+            field FieldAM             uint8
+            field FieldAN                 bcd_le_16
+            field FieldAO              uint8
+            field FieldAP                  bcd_le_16
+            field FieldAQ               uint8
+            field FieldAR                uint8
+            field FieldAS               uint8
+            field FieldAT      hex_le_7
+            field FieldAU                 hex_le_4
+            field FieldAV          uint32_le
+            field FieldAW                      uint8
+            field FieldAX             hex_le_1
+            field FieldAY             hex_be_5
+            field FieldAZ           hex_be_8
+            field FieldBA          uint8
+            field FieldBB              bcd_le_9
+            field FieldBC                 uint8
+            field FieldBD       uint8
+            field FieldBE           uint16_le
+            field FieldBF            hex_le_7
+            field FieldBG          hex_be_21
+            field FieldBH                  hex_le_1
+            field FieldBI                    uint8
+            field FieldBJ                     hex_le_32
+            field FieldBK                     uint8
+            field FieldBL                   uint8
+            field FieldBM         uint8
+            field FieldBN        hex_le_2
+            field FieldBO     hex_le_2
+            field FieldBP             uint8
+            field FieldBQ                 bcd_le_16
+            field FieldBR                hex_le_2
+            field FieldBS                  uint8
+            field FieldBT          hex_le_3
+            field FieldBU          		 hex_le_7
+            field FieldBV                 uint8
+            field FieldBW       hex_le_4
+            field FieldBX        	 hex_le_2
+            field FieldBY              hex_le_2
+            field FieldBZ         uint8
+            field FieldCA         	 bcd_le_16
+            field FieldCB            	 hex_le_2
+            field FieldCC  uint8
+            field FieldCD  	 bcd_le_16
+            field FieldCE      	 uint16_le
+            field FieldCF            	 hex_be_2
+            field FieldCG    uint8
+            field FieldCH    	 bcd_le_16
+            field FieldCI        uint8
+            field FieldCJ        	 bcd_le_16
+            field FieldCK     hex_le_8
+            field FieldCL       hex_le_8
+            field FieldCM	         uint8
+      }
+
+
+      record RecordAM
+      {
+         id 3 \x31
+            field FieldAA                  uint16_le
+            field FieldAB                    bcd_be_1
+            field FieldAC                  hex_le_4
+            field FieldAD                  uint8
+            field FieldAE                      uint16_le
+            field FieldAF                 hex_be_5
+            field FieldAG                    bcd_le_10
+            field FieldAH     bcd_be_1
+            field FieldAI      bcd_be_1
+            field FieldAJ        int32_le
+            field FieldAK           bcd_be_1
+            field FieldAL                    bcd_le_8
+            field FieldAM             uint8
+            field FieldAN                 bcd_le_16
+            field FieldAO              uint8
+            field FieldAP                  bcd_le_16
+            field FieldAQ                uint8
+            field FieldAR               uint8
+            field FieldAS                 hex_le_4
+            field FieldAT      hex_le_7
+            field FieldAU          		 hex_le_7
+            field FieldAV          uint32_le
+            field FieldAW                      uint8
+            field FieldAX             hex_le_1
+            field FieldAY          hex_le_3
+            field FieldAZ             hex_be_5
+            field FieldBA           hex_be_8
+            field FieldBB          uint8
+            field FieldBC              bcd_le_9
+            field FieldBD                 uint8
+            field FieldBE       uint8
+            field FieldBF           uint16_le
+            field FieldBG            hex_le_7
+            field FieldBH          hex_le_21
+            field FieldBI                  hex_le_1
+            field FieldBJ                    uint8
+            field FieldBK                     hex_le_32
+            field FieldBL                     uint8
+            field FieldBM                   uint8
+            field FieldBN        uint8
+            field FieldBO       hex_le_2
+            field FieldBP    hex_le_2
+            field FieldBQ                hex_le_2
+            field FieldBR                  uint8
+            field FieldBS                 uint8
+            field FieldBT       hex_le_4
+            field FieldBU        	 hex_le_2
+            field FieldBV              hex_le_2
+            field FieldBW         uint8
+            field FieldBX         	 bcd_le_16
+            field FieldBY            	 hex_be_2
+            field FieldBZ  uint8
+            field FieldCA      bcd_le_16
+            field FieldCB    uint8
+            field FieldCC    	 bcd_le_16
+            field FieldCD        uint8
+            field FieldCE        	 bcd_le_16
+            field FieldCF     hex_le_8
+            field FieldCG       hex_le_8
+            field FieldCH            uint8
+      }
+
+
+      record RecordAN
+      {
+          id 1 \xff
+          field FieldAA uint8
+          output no
+      }
+
+}
