@@ -4,7 +4,7 @@ ffe - flat file extractor
 ffe
 ===
 
-This file documents version 0.4.0a of `ffe`, a flat file extractor.
+This file documents version 0.4.1-preview of `ffe`, a flat file extractor.
 
 Copyright © 2014 Timo Savinen
 

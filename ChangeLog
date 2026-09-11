@@ -1,3 +1,11 @@
+2026-09-11 Timo Savinen <tjsa@iki.fi>
+    * version 0.4.1-preview
+    * Fixed heap buffer overread in vote_record()
+    * Cleaned up compiler warnings (-Wall -Wextra) and modernized C code
+    * Updated anonymization documentation and man page
+    * Added automated Markdown documentation generation
+    * Added comprehensive automated test suite and anonymized test datasets
+
 2025-03-21 Timo Savinen <tjsa@iki.fi>
     * version 0.4.0a
     * changed inline semantics to follow c99 inline semantics

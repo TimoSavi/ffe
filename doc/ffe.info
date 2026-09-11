@@ -1,6 +1,7 @@
 This is ffe.info, produced by makeinfo version 6.7 from ffe.texi.
 
-This file documents version 0.4.0a of 'ffe', a flat file extractor.
+This file documents version 0.4.1-preview of 'ffe', a flat file
+extractor.
 
    Copyright (C) 2014 Timo Savinen
 
@@ -27,7 +28,8 @@ File: ffe.info,  Node: Top,  Next: Overview,  Prev: (dir),  Up: (dir)
 ffe
 ***
 
-This file documents version 0.4.0a of 'ffe', a flat file extractor.
+This file documents version 0.4.1-preview of 'ffe', a flat file
+extractor.
 
    Copyright (C) 2014 Timo Savinen
 
@@ -1920,16 +1922,16 @@ problems.
 
 
 Tag Table:
-Node: Top897
-Node: Overview1958
-Node: Samples2612
-Node: Invoking ffe4103
-Node: Invocation4690
-Node: Configuration9016
-Node: Guessing34702
-Node: Limits36308
-Node: ffe configuration36716
-Node: Problems58478
+Node: Top904
+Node: Overview1972
+Node: Samples2626
+Node: Invoking ffe4117
+Node: Invocation4704
+Node: Configuration9030
+Node: Guessing34716
+Node: Limits36322
+Node: ffe configuration36730
+Node: Problems58492
 
 End Tag Table
 
