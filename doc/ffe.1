@@ -114,6 +114,12 @@ A record will be selected if the field \fIfield\fR does not contain the value \f
 .BR  \fIfield\fR\fB!\fR\fIvalue\fR
 A record will be selected if the field \fIfield\fR is not equal to the value \fIvalue\fR.
 .TP 
+.BR  \fIfield\fR\fB<\fR\fIvalue\fR
+A record will be selected if the field \fIfield\fR is less than the value \fIvalue\fR. If both are numeric, numerical comparison is used; otherwise, string comparison (\fBstrcmp\fR) is used. Comparison operators \fB<\fR and \fB>\fR do not support \fBfile:\fR input or multiple values for the same field.
+.TP 
+.BR  \fIfield\fR\fB>\fR\fIvalue\fR
+A record will be selected if the field \fIfield\fR is greater than the value \fIvalue\fR. If both are numeric, numerical comparison is used; otherwise, string comparison (\fBstrcmp\fR) is used. Comparison operators \fB<\fR and \fB>\fR do not support \fBfile:\fR input or multiple values for the same field.
+.TP 
 .BR  \fIfield\fR\fB?\fR\fIvalue\fR
 A record will be selected if the field \fIfield\fR matches the regular expression in \fIvalue\fR.
 

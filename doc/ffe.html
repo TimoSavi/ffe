@@ -395,6 +395,14 @@ Every line in file is used as <var>value</var> in comparison. Comparison evaluat
 <dd><p>Field <var>field</var> is not equal to <var>value</var>.
 </p>
 </dd>
+<dt><var>field<strong>&lt;</strong>value</var></dt>
+<dd><p>Field <var>field</var> is less than <var>value</var>. If both sides are numeric, numerical comparison is used; otherwise, lexicographical comparison (<code>strcmp</code>) is used. Comparison operators <strong>&lt;</strong> and <strong>&gt;</strong> do not support multiple values for the same field or <code>file:</code> input.
+</p>
+</dd>
+<dt><var>field<strong>&gt;</strong>value</var></dt>
+<dd><p>Field <var>field</var> is greater than <var>value</var>. If both sides are numeric, numerical comparison is used; otherwise, lexicographical comparison (<code>strcmp</code>) is used. Comparison operators <strong>&lt;</strong> and <strong>&gt;</strong> do not support multiple values for the same field or <code>file:</code> input.
+</p>
+</dd>
 <dt><var>field<strong>?</strong>value</var></dt>
 <dd><p>Field <var>field</var> matches the regular expression <var>value</var>. 
 <code>ffe</code> supports POSIX extended regular expressions. 

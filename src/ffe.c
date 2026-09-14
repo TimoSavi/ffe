@@ -810,9 +810,15 @@ add_expression(char *optarg)
     } else if((op_pos = strchr(optarg,OP_NOT_EQUAL)) != NULL)
     {
         op = OP_NOT_EQUAL;
+    } else if((op_pos = strchr(optarg,OP_LESS)) != NULL)
+    {
+        op = OP_LESS;
+    } else if((op_pos = strchr(optarg,OP_GREATER)) != NULL)
+    {
+        op = OP_GREATER;
     } else
     {
-        panic("Expression must contain an operator: =,^,~,?,# or !",optarg,NULL);
+        panic("Expression must contain an operator: =,^,~,?,#,!,< or >",optarg,NULL);
     }
 
     *op_pos = 0;
@@ -858,6 +864,21 @@ add_expression(char *optarg)
     }
 
     op_pos++;
+    if(op == OP_LESS || op == OP_GREATER)
+    {
+        if(found)
+        {
+            panic("Comparison operators (< and >) cannot have multiple values for the same field",optarg,NULL);
+        }
+        if(strstr(op_pos,"file:") == op_pos)
+        {
+            panic("Comparison operators (< and >) do not support file: input",optarg,NULL);
+        }
+        if(*op_pos == '\0')
+        {
+            panic("Comparison operators (< and >) require a comparison value",optarg,NULL);
+        }
+    }
     if(strstr(op_pos,"file:") == op_pos)
     {
         value_file = expand_home(&op_pos[5]);

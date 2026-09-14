@@ -294,6 +294,18 @@ FIELD*#*VALUE
 FIELD*!*VALUE
      Field FIELD is not equal to VALUE.
 
+FIELD*<*VALUE
+     Field FIELD is less than VALUE.  If both sides are numeric,
+     numerical comparison is used; otherwise, lexicographical comparison
+     ('strcmp') is used.  Comparison operators *<* and *>* do not
+     support multiple values for the same field or 'file:' input.
+
+FIELD*>*VALUE
+     Field FIELD is greater than VALUE.  If both sides are numeric,
+     numerical comparison is used; otherwise, lexicographical comparison
+     ('strcmp') is used.  Comparison operators *<* and *>* do not
+     support multiple values for the same field or 'file:' input.
+
 FIELD*?*VALUE
      Field FIELD matches the regular expression VALUE.  'ffe' supports
      POSIX extended regular expressions.
@@ -1927,11 +1939,11 @@ Node: Overview1972
 Node: Samples2626
 Node: Invoking ffe4117
 Node: Invocation4704
-Node: Configuration9030
-Node: Guessing34716
-Node: Limits36322
-Node: ffe configuration36730
-Node: Problems58492
+Node: Configuration9603
+Node: Guessing35289
+Node: Limits36895
+Node: ffe configuration37303
+Node: Problems59065
 
 End Tag Table
 

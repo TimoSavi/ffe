@@ -335,6 +335,8 @@ struct input_file {
 #define OP_NOT_CONTAINS '#'
 #define OP_NOT_EQUAL '!'
 #define OP_REQEXP '?'
+#define OP_LESS '<'
+#define OP_GREATER '>'
 
 /* field types */
 #define F_ASC 1

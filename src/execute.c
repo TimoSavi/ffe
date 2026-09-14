@@ -2460,6 +2460,38 @@ hash_scan_expression_len(struct expr_list **list,char *value,int casecmp,size_t 
         return 0;
 } 
 
+static int
+parse_number(const char *s, long double *num)
+{
+    char *end;
+    const char *p;
+    int has_digit = 0;
+
+    if(s == NULL) return 0;
+    while(isspace((unsigned char)*s)) s++;
+    if(*s == '\0') return 0;
+
+    for(p = s; *p; p++)
+    {
+        if(isdigit((unsigned char)*p))
+        {
+            has_digit = 1;
+            break;
+        }
+    }
+    if(!has_digit) return 0;
+
+    errno = 0;
+    long double d = strtold(s, &end);
+    if(end == s) return 0;
+
+    while(isspace((unsigned char)*end)) end++;
+    if(*end != '\0') return 0;
+
+    *num = d;
+    return 1;
+}
+
 static inline int
 scan_expression_list(struct expr_list *l,char *value,char op,int casecmp)
 {
@@ -2509,6 +2541,29 @@ scan_expression_list(struct expr_list *l,char *value,char op,int casecmp)
                 if(regexec(&l->reg,value,(size_t) 0, NULL, 0) == 0) return 1;
                 break;
 #endif
+            case OP_LESS:
+            case OP_GREATER:
+            {
+                long double d_val, d_expr;
+                if(parse_number(value, &d_val) && parse_number(l->value, &d_expr))
+                {
+                    if(op == OP_LESS && d_val < d_expr) return 1;
+                    if(op == OP_GREATER && d_val > d_expr) return 1;
+                } else
+                {
+                    int cmp;
+                    if(casecmp)
+                    {
+                        cmp = strcasecmp(value, l->value);
+                    } else
+                    {
+                        cmp = strcmp(value, l->value);
+                    }
+                    if(op == OP_LESS && cmp < 0) return 1;
+                    if(op == OP_GREATER && cmp > 0) return 1;
+                }
+                break;
+            }
         }
         l = l->next;
     }
@@ -2603,6 +2658,8 @@ eval_expression(struct structure *s,struct record *r, int and,int invert, int ca
                 case OP_CONTAINS:
 		case OP_NOT_CONTAINS:
                 case OP_REQEXP:
+                case OP_LESS:
+                case OP_GREATER:
                     retval += full_scan_expression(e,(char *) write_buffer,casecmp);
                     break;
                 case OP_EQUAL:

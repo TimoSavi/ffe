@@ -6,6 +6,7 @@
     * Added automated Markdown documentation generation
     * Added comprehensive automated test suite and anonymized test datasets
     * Suppressed ambiguous binary structure warning when text-based guessing succeeds
+    * Added relational comparison operators < and > for record filtering
 
 2025-03-21 Timo Savinen <tjsa@iki.fi>
     * version 0.4.0a

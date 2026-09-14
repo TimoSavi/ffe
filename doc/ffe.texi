@@ -296,6 +296,12 @@ Field @var{field} does not contain @var{value}.
 @item field@strong{!}value
 Field @var{field} is not equal to @var{value}.
 
+@item field@strong{<}value
+Field @var{field} is less than @var{value}. If both sides are numeric, numerical comparison is used; otherwise, lexicographical comparison (@code{strcmp}) is used. Comparison operators @strong{<} and @strong{>} do not support multiple values for the same field or @code{file:} input.
+
+@item field@strong{>}value
+Field @var{field} is greater than @var{value}. If both sides are numeric, numerical comparison is used; otherwise, lexicographical comparison (@code{strcmp}) is used. Comparison operators @strong{<} and @strong{>} do not support multiple values for the same field or @code{file:} input.
+
 @item field@strong{?}value
 Field @var{field} matches the regular expression @var{value}. 
 @command{ffe} supports POSIX extended regular expressions. 

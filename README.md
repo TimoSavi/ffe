@@ -45,7 +45,7 @@ Input formats and arbitrary output formatting are defined using an intuitive con
 - **Multi-Record Support**: A single file can contain several distinct record types (e.g., headers, body items, and trailers) identified by positions, strings, or regular expressions (`id` / `rid`).
 - **Flexible Output Formatting**: Output is completely independent of input structure. Produce XML, JSON, SQL statements, custom CSV, fixed-length reports, or human-readable tables using `printf`-style directives.
 - **Record Filtering & Search**:
-  - Match field contents against strings, numbers, or regular expressions (`=`, `!=`, `<`, `>`, `<=`, `>=`, `~`, `!~`, `#`).
+  - Match field contents against strings, numbers, or regular expressions (`=`, `!`, `<`, `>`, `^`, `~`, `#`, `?`). Numerical comparison is used for `<` and `>` when both operands are numbers, otherwise `strcmp`.
   - Read comparison values from external files (`file:list.txt`).
   - Combine expressions with logical OR or AND (`-a`), with optional case-insensitivity (`-X`).
 - **Data Anonymization Engine**: Built-in non-reversible anonymization powered by Libgcrypt (`MASK`, `RANDOM`, `NRANDOM`, `HASH`, `NHASH`), preserving original field lengths and data types.
@@ -189,13 +189,29 @@ ffe -s employee_csv -f Name,Role data.csv
 
 ### 3. Filtering Records with Expressions
 
-Select records using the `-e` / `--expression` option:
+Select records using the `-e` / `--expression` option (`field<op>value`):
+
+| Operator | Meaning | Description |
+|:---|:---|:---|
+| `=` | Equal | Field equals value |
+| `!` | Not equal | Field does not equal value |
+| `<` | Less than | Numeric comparison if both sides are numbers, otherwise `strcmp` |
+| `>` | Greater than | Numeric comparison if both sides are numbers, otherwise `strcmp` |
+| `^` | Starts with | Field starts with value |
+| `~` | Contains | Field contains substring |
+| `#` | Does not contain | Field does not contain substring |
+| `?` | Regexp | POSIX extended regular expression match |
+
+> [!NOTE]
+> Comparison operators (`<` and `>`) do not support multiple values for the same field or `file:` input. Range filtering is achieved by combining expressions with `-a` (e.g., `-a -e "Age>25" -e "Age<45"`).
+
+Examples:
 
 - Records where `Age` is greater than 30:
   ```bash
   ffe -s personnel_file -e "Age>30" personnel
   ```
-- Case-insensitive regex match (`-X` and `~`):
+- Case-insensitive substring match (`-X` and `~`):
   ```bash
   ffe -s personnel_file -X -e "Lastname~ripper" personnel
   ```
@@ -203,7 +219,7 @@ Select records using the `-e` / `--expression` option:
   ```bash
   ffe -s personnel_file -e "Lastname=file:target_names.txt" personnel
   ```
-- Combine conditions with logical AND (`-a`):
+- Combine conditions with logical AND (`-a`) for ranges:
   ```bash
   ffe -s personnel_file -a -e "Age>25" -e "Age<45" personnel
   ```

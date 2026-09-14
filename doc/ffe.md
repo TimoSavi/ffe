@@ -237,6 +237,14 @@ field**!**value
 
 Field field is not equal to value.
 
+field**<**value
+
+Field field is less than value. If both sides are numeric, numerical comparison is used; otherwise, lexicographical comparison (`strcmp`) is used. Comparison operators **<** and **\>** do not support multiple values for the same field or `file:` input.
+
+field**\>**value
+
+Field field is greater than value. If both sides are numeric, numerical comparison is used; otherwise, lexicographical comparison (`strcmp`) is used. Comparison operators **<** and **\>** do not support multiple values for the same field or `file:` input.
+
 field**?**value
 
 Field field matches the regular expression value. `ffe` supports POSIX extended regular expressions.
