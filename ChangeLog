@@ -1,5 +1,5 @@
-2026-09-11 Timo Savinen <tjsa@iki.fi>
-    * version 0.4.1-preview
+2026-09-15 Timo Savinen <tjsa@iki.fi>
+    * version 0.4.1
     * Fixed heap buffer overread in vote_record()
     * Cleaned up compiler warnings (-Wall -Wextra) and modernized C code
     * Updated anonymization documentation and man page
@@ -7,6 +7,7 @@
     * Added comprehensive automated test suite and anonymized test datasets
     * Suppressed ambiguous binary structure warning when text-based guessing succeeds
     * Added relational comparison operators < and > for record filtering
+    * Comprehensive documentation audit and updates (README, README.md, NEWS, Texinfo)
 
 2025-03-21 Timo Savinen <tjsa@iki.fi>
     * version 0.4.0a

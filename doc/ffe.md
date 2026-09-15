@@ -4,9 +4,9 @@ ffe - flat file extractor
 ffe
 ===
 
-This file documents version 0.4.1-preview of `ffe`, a flat file extractor.
+This file documents version 0.4.1 of `ffe`, a flat file extractor.
 
-Copyright © 2014 Timo Savinen
+Copyright © 2006-2026 Timo Savinen
 
 > Permission is granted to make and distribute verbatim copies of this manual provided the copyright notice and this permission notice are preserved on all copies.
 > 
@@ -146,7 +146,7 @@ Print only those records for which the expression evaluates to true.
 
 `--and`
 
-Expressions are combined with logical and, default is logical or. Note that if the same field and operator appear several time in expressions they are always compared with logical or.
+Expressions are combined with logical and, default is logical or. Note that if the same field and operator appear several times in expressions they are always compared with logical or (except for comparison operators `<` and `>`, which require a single value per field).
 
 `-A name`
 
@@ -211,7 +211,7 @@ All remaining options are names of input files, if no input files are specified 
 
 Expression can be used to select specific records comparing field values. Expression has syntax field**x**value, where **x** is the comparison operator. Expression is used to compare field’s contents to value and if comparison is successful the record is printed. Several expressions can be given and at least one must evaluate to true in order to print a record. If option \-a is given all expressions must evaluate to true.
 
-If value starts with string `file:` then the rest of value is considered as a file name. Every line in file is used as value in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. **Note**: The file size is limited by available memory because the file contents is loaded to memory.
+If value starts with string `file:` then the rest of value is considered as a file name. Every line in file is used as value in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. Comparison operators **<** and **\>** do not support `file:` input. **Note**: The file size is limited by available memory because the file contents is loaded to memory.
 
 When comparing binary fields the value must have the representation which can be shown using the `%d` output directive. Note that the printing option hex-caps takes effect in comparison.
 

@@ -18,7 +18,7 @@
 @copying
 This file documents version @value{VERSION} of @command{ffe}, a flat file extractor. 
 
-Copyright @copyright{} 2014 Timo Savinen
+Copyright @copyright{} 2006-2026 Timo Savinen
 
 @quotation
 Permission is granted to make and distribute verbatim copies of
@@ -215,7 +215,7 @@ Print only those records for which the @var{expression} evaluates to true.
 @item -a
 @itemx --and
 Expressions are combined with logical and, default is logical or.
-Note that if the same field and operator appear several time in expressions they are always compared with logical or.
+Note that if the same field and operator appear several times in expressions they are always compared with logical or (except for comparison operators @code{<} and @code{>}, which require a single value per field).
 
 @item -A @var{name}
 @itemx --anonymize=@var{name}
@@ -273,7 +273,7 @@ the record is printed. Several expressions can be given and at least one must ev
 order to print a record. If option @option{-a} is given all expressions must evaluate to true.
 
 If @var{value} starts with string @code{file:} then the rest of @var{value} is considered as a file name.
-Every line in file is used as @var{value} in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. @strong{Note}: The file size is limited by available memory because the file contents is loaded to memory. 
+Every line in file is used as @var{value} in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. Comparison operators @strong{<} and @strong{>} do not support @code{file:} input. @strong{Note}: The file size is limited by available memory because the file contents is loaded to memory. 
 
 When comparing binary fields the @var{value} must have the representation which can be shown using the @code{%d} output directive. Note that the printing option @var{hex-caps} takes effect in comparison.
 

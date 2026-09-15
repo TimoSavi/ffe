@@ -1,9 +1,8 @@
 This is ffe.info, produced by makeinfo version 6.7 from ffe.texi.
 
-This file documents version 0.4.1-preview of 'ffe', a flat file
-extractor.
+This file documents version 0.4.1 of 'ffe', a flat file extractor.
 
-   Copyright (C) 2014 Timo Savinen
+   Copyright (C) 2006-2026 Timo Savinen
 
      Permission is granted to make and distribute verbatim copies of
      this manual provided the copyright notice and this permission
@@ -28,10 +27,9 @@ File: ffe.info,  Node: Top,  Next: Overview,  Prev: (dir),  Up: (dir)
 ffe
 ***
 
-This file documents version 0.4.1-preview of 'ffe', a flat file
-extractor.
+This file documents version 0.4.1 of 'ffe', a flat file extractor.
 
-   Copyright (C) 2014 Timo Savinen
+   Copyright (C) 2006-2026 Timo Savinen
 
      Permission is granted to make and distribute verbatim copies of
      this manual provided the copyright notice and this permission
@@ -201,8 +199,10 @@ The format for running the 'ffe' program is:
 '-a'
 '--and'
      Expressions are combined with logical and, default is logical or.
-     Note that if the same field and operator appear several time in
-     expressions they are always compared with logical or.
+     Note that if the same field and operator appear several times in
+     expressions they are always compared with logical or (except for
+     comparison operators '<' and '>', which require a single value per
+     field).
 
 '-A NAME'
 '--anonymize=NAME'
@@ -270,8 +270,9 @@ evaluate to true.
 considered as a file name.  Every line in file is used as VALUE in
 comparison.  Comparison evaluates true if one or more values matches, so
 this makes it possible to use several different values in comparison.
-*Note*: The file size is limited by available memory because the file
-contents is loaded to memory.
+Comparison operators *<* and *>* do not support 'file:' input.  *Note*:
+The file size is limited by available memory because the file contents
+is loaded to memory.
 
    When comparing binary fields the VALUE must have the representation
 which can be shown using the '%d' output directive.  Note that the
@@ -1934,16 +1935,16 @@ problems.
 
 
 Tag Table:
-Node: Top904
-Node: Overview1972
-Node: Samples2626
-Node: Invoking ffe4117
-Node: Invocation4704
-Node: Configuration9603
-Node: Guessing35289
-Node: Limits36895
-Node: ffe configuration37303
-Node: Problems59065
+Node: Top901
+Node: Overview1966
+Node: Samples2620
+Node: Invoking ffe4111
+Node: Invocation4698
+Node: Configuration9758
+Node: Guessing35444
+Node: Limits37050
+Node: ffe configuration37458
+Node: Problems59220
 
 End Tag Table
 

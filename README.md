@@ -257,7 +257,7 @@ ffe -s personnel_file -A safe_export personnel
 | `-f LIST` | `--field-list=LIST` | Print only comma-separated fields/constants in `LIST`. |
 | `-e EXPR` | `--expression=EXPR` | Filter records matching expression (`field<op>value`). |
 | `-a` | `--and` | Combine multiple `-e` expressions using AND (default: OR). |
-| `-X` | `--case-insensitive` | Evaluate expressions case-insensitively. |
+| `-X` | `--casecmp` | Evaluate expressions case-insensitively. |
 | `-v` | `--invert-match` | Invert expression match (print non-matching records). |
 | `-l` | `--loose` | Continue processing even if an invalid line is encountered. |
 | `-r F=V` | `--replace=FIELD=VAL` | Replace `FIELD`'s content with `VAL` in the output. |
@@ -293,7 +293,7 @@ A record defines fields and identification criteria:
 record <name> {
     id <position> <string>        # Exact string identifier
     rid <position> <regexp>       # Regular expression identifier
-    field <name> [<length>] [<lookup>] [<output>] [<filter>]
+    field <name> [<length>|<type>] [<lookup>] [<output>] [<filter>] [<conversion>]
     field FILLER <length>         # Ignored/padding bytes
 }
 ```
@@ -323,21 +323,27 @@ Inside output pictures (like `data` or `record_header`), the following `%` direc
 
 | Directive | Description |
 |---|---|
-| `%d` | Field contents formatted according to its type. |
-| `%f` | Original input field content without whitespace trimming. |
+| `%d` | Field contents formatted according to its type (binary as decimal, float as `[-]ddd.ddd`, BCD as decimal, hex as hex). |
+| `%t` | Field contents with leading and trailing whitespace trimmed. |
+| `%D` | Field contents right-padded with spaces to the field length. |
+| `%C` | Field contents right-padded to field length; truncated if longer. |
 | `%n` | Name of the current field. |
-| `%l` | Field length. |
-| `%o` | Field offset position in input record (starting from 1). |
-| `%t` | Field type name (`text`, `binary`, `short`, etc.). |
-| `%D` | Field content padded to field length on the right. |
-| `%C` | Field content padded to field length; truncated if longer. |
-| `%x` | Unsigned hexadecimal representation of a binary integer. |
-| `%p` | Packed decimal (BCD) representation. |
-| `%g` | Current group name (for hierarchical structures). |
-| `%s` | Current structure name. |
-| `%r` | Current record name. |
+| `%l` | Lookup value found using the current field as search key. |
+| `%L` | Lookup value right-padded with spaces to the field length. |
+| `%p` | Field start position (byte position for fixed/binary, field index for separated, starting from 1). |
+| `%x` | Unsigned hexadecimal value of a binary integer. |
+| `%h` | Hexadecimal byte dump of a binary field (`xnn` representation). |
+| `%e` | Suppresses output but triggers field empty check. |
+| `%s` | Name of the current structure. |
+| `%r` | Name of the current record. |
+| `%o` | Input record number in current file (starting from 1). |
+| `%O` | Input record number starting from the first file. |
+| `%i` | Byte offset of the current record in current file (starting from 0). |
+| `%I` | Byte offset of the current record starting from the first file. |
+| `%g` | Group name (defined by `group_name` for hierarchical levels). |
+| `%m` | Element name (defined by `element_name` for hierarchical levels). |
 | `%%` | Literal percent sign (`%`). |
-| `\n`, `\t`, `\r` | Standard C escape sequences. |
+| `\n`, `\t`, `\r`, `\"` | Standard escape sequences. |
 
 ### Anonymization
 

@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
-<!-- This file documents version 0.4.1-preview of ffe, a flat file extractor. 
+<!-- This file documents version 0.4.1 of ffe, a flat file extractor. 
 
-Copyright (C) 2014 Timo Savinen
+Copyright (C) 2006-2026 Timo Savinen
 
 Permission is granted to make and distribute verbatim copies of
 this manual provided the copyright notice and this permission notice
@@ -139,9 +139,9 @@ div.node hr {
 
 <span id="Top"></span><span id="ffe"></span><h1 class="top">ffe</h1>
 
-<p>This file documents version 0.4.1-preview of <code>ffe</code>, a flat file extractor. 
+<p>This file documents version 0.4.1 of <code>ffe</code>, a flat file extractor. 
 </p>
-<p>Copyright &copy; 2014 Timo Savinen
+<p>Copyright &copy; 2006-2026 Timo Savinen
 </p>
 <blockquote>
 <p>Permission is granted to make and distribute verbatim copies of
@@ -300,7 +300,7 @@ output format is used. Printing can be suppressed using format <var>no</var>. Or
 <dt><code>-a</code></dt>
 <dt><code>--and</code></dt>
 <dd><p>Expressions are combined with logical and, default is logical or.
-Note that if the same field and operator appear several time in expressions they are always compared with logical or.
+Note that if the same field and operator appear several times in expressions they are always compared with logical or (except for comparison operators <code>&lt;</code> and <code>&gt;</code>, which require a single value per field).
 </p>
 </dd>
 <dt><code>-A <var>name</var></code></dt>
@@ -368,7 +368,7 @@ the record is printed. Several expressions can be given and at least one must ev
 order to print a record. If option <samp>-a</samp> is given all expressions must evaluate to true.
 </p>
 <p>If <var>value</var> starts with string <code>file:</code> then the rest of <var>value</var> is considered as a file name.
-Every line in file is used as <var>value</var> in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. <strong>Note</strong>: The file size is limited by available memory because the file contents is loaded to memory. 
+Every line in file is used as <var>value</var> in comparison. Comparison evaluates true if one or more values matches, so this makes it possible to use several different values in comparison. Comparison operators <strong>&lt;</strong> and <strong>&gt;</strong> do not support <code>file:</code> input. <strong>Note</strong>: The file size is limited by available memory because the file contents is loaded to memory. 
 </p>
 <p>When comparing binary fields the <var>value</var> must have the representation which can be shown using the <code>%d</code> output directive. Note that the printing option <var>hex-caps</var> takes effect in comparison.
 </p>

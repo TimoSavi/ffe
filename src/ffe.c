@@ -278,7 +278,7 @@ void
 print_version()
 {
     printf("%s version %s\n%s\n",program,version,host);
-    printf("Copyright (c) 2007 Timo Savinen\n\n");
+    printf("Copyright (c) 2006-2026 Timo Savinen\n\n");
     printf("This is free software; see the source for copying conditions.\n");
     printf("There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n");
 }

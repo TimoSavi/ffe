@@ -57,6 +57,7 @@ Print only those records for which the \fIEXPRESSION\fR evaluates to true.
 .TP 
 .BR  \-a ", " \-\-and
 Expressions are combined with logical and, default is logical or.
+Note that repeated expressions for the same field and operator are evaluated with logical or (except for comparison operators \fB<\fR and \fB>\fR, which require a single value per field).
 .TP 
 .BR  \-A ", " \-\-anonymize=\fINAME\fP
 Anonymize input fields using anonymization \fINAME\fP.
@@ -94,7 +95,7 @@ Expression can be used to select specific records comparing field
 values.
 
 If the \fIvalue\fR starts with string "file:" then the rest of the \fIvalue\fR is considered
-as a file name. Every line in the file is used as value in comparison. Record will be selected if one or more values evaluates true.
+as a file name. Every line in the file is used as value in comparison. Record will be selected if one or more values evaluates true. Comparison operators \fB<\fR and \fB>\fR do not support \fBfile:\fR input or multiple values for the same field.
 
 Expression notation:
 
